@@ -1,0 +1,114 @@
+
+<div class="row">
+	<div class="attr-label">
+		Mã
+	  </div>
+		<div style="float:left;width: 75px;">
+		 <%= best_in_place @group_partern, :code, :nil => "Nil", :type => :input, :path => quick_update_group_partern_path(@group_partern), :html => {:color => "red"} %>&nbsp;
+	 </div>
+	 <div class="attr-label">
+		Tên
+	  </div>
+		<div style="float:left;width: 150px;">
+		 <%= best_in_place @group_partern, :name, :nil => "Nil", :type => :input, :path => quick_update_group_partern_path(@group_partern), :html => {:color => "red"} %>&nbsp;
+	 </div>
+	 <div class="attr-label">
+		Thực hiện
+	  </div>
+	  <div style="float:left;width: 150px;">
+		 <%= best_in_place @group_partern, :employee_id, :nil => "Nil", :type => :select, :path => quick_update_group_partern_path(@group_partern), :html => {:color => "red"}, :collection => Employee.collect %>&nbsp;
+	 </div>
+</div>
+
+
+<div class="row">
+	<%= raw(group_partern_info(@group_partern))%>
+</div>
+<div class="row" style="text-align: center;">
+	<span style="color: SlateBlue; font-weight: bold;"><i>Bảng thông số vải (đơn vị inch)</i></span>
+	<% fabrics = ["fabric_90", "fabric_115", "fabric_137", "fabric_150"]%>
+	<% fabric_names = ["90 cm", "115 cm", "137 cm", "150 cm"]%>
+	<% sizes = ["R00", "R02", "R04", "R06", "R08", "R10", "R12", "R14","R16", "R18","R20", "R22"]%>
+</div>
+<div class="row" >
+	<div style="width: 80px;float: left;font-weight: bold; text-align: center;">
+		Size
+		
+	</div>
+	<% sizes.each do |s|%>
+	<div style="width: 70px;float: left;padding-top: 3px;font-weight: bold; text-align: center;">
+		<%= s%>
+	</div>
+	<%end%>
+</div>
+<% fabrics.each_with_index do |fb, i| %>
+<div class="row " >
+		<div style="width: 80px;float: left;font-weight: bold; text-align: center;">
+		<%= fabric_names[i]%>
+		
+	</div>
+	<% sizes.each do |s|%>
+	<div style="width: 70px;float: left;padding-top: 3px;font-weight: bold; text-align: center;">
+		<%= @group_partern_fabrics[fb][s] %>
+	</div>
+	<%end%>
+</div>
+<%end%>
+
+
+<div class="row">
+	<div class="attr-label">
+		Độ phức tạp
+	</div>
+	<div style="float:left;width: 75px;">
+		 <%= best_in_place @group_partern, :position, :nil => "Nil", :type => :input, :path => quick_update_group_partern_path(@group_partern), :html => {:color => "red"} %>&nbsp;
+	 </div>
+	<div class="attr-label">
+		Thời gian cat
+	</div>
+	<div style="float:left;width: 75px;">
+		 <%= best_in_place @group_partern, :cut_time, :nil => "Nil", :type => :input, :path => quick_update_group_partern_path(@group_partern), :html => {:color => "red"} %>&nbsp;
+	 </div>
+	 <div class="attr-label">
+		Thời gian May
+	</div>
+	<div style="float:left;width: 75px;">
+		 <%= best_in_place @group_partern, :clothing_time, :nil => "Nil", :type => :input, :path => quick_update_group_partern_path(@group_partern), :html => {:color => "red"} %>&nbsp;
+	 </div>
+</div>   
+<div class="row">
+	<div class="attr-label">
+		Chi tiet
+	</div>
+	<div class="attr-detail">
+		<%@group_partern.group_partern_details.each_with_index do |pd, j| %>
+			<div class="attr-detail">
+				<span style="font-weight: bold;"><%=j+1%>.</span>
+				 <%= best_in_place pd, :name, :nil => "Nil", :type => :input, :path => detail_update_group_partern_path(pd), :html => {:color => "red"} %>&nbsp;: 
+				 <%= best_in_place pd, :detail, :nil => "Nil", :type => :input, :path => detail_update_group_partern_path(pd), :html => {:color => "red"} %>
+			</div>
+		<%end%>
+	</div>
+</div>	
+<div class="row">
+	<div class="attr-label">
+		Quy trinh
+	</div>
+	<div class="attr-detail">
+		 <%= best_in_place @group_partern, :techniques, :nil => "Nil", :type => :textarea, :path => quick_update_group_partern_path(@group_partern), :html => {:color => "red"} %>&nbsp;
+	</div>
+</div>
+
+<div class="row">
+	<div class="attr-label">
+		Tasks
+	</div>
+	<div style="float: left;width: 500px;">
+		 <% @group_partern.employee_task_details.each do |et| %>
+		 <div style="float: left;width: 500px;">
+			Ngày <%= et.employee_task.task_date.strftime("%d/%m/%y")%>: <%=et.detail%>. <i>(<%=et.employee_task.employee.name%>)</i>
+		 </div>
+		 
+		 <%end%>
+	</div>
+</div>

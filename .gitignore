@@ -1,0 +1,8 @@
+log/*
+tmp/*
+storage/*
+node_modules/*
+vendor/bundle/*
+.bundle/*
+.env
+config/master.key

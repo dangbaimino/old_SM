@@ -1,0 +1,48 @@
+
+<div class="row ">
+  <div class="col-md-1">
+    <%= link_to "Insert", new_adjustment_path, class: "btn btn-primary" %>
+  </div>
+ 
+</div>
+
+<div class="custom-pagination-container">
+  <%= raw(my_paginate(@adjustments)) %> 
+</div>
+
+ 
+
+<div data-controller="checkbox-select-all">
+  <%# Thanh công cụ check/uncheck %>
+
+
+  <%# Hàng tiêu đề (thay thế cho <thead>) %>
+  <div class="product-list-header d-flex align-items-center fw-bold border-bottom">
+    <div  class="col-md-0-5">
+      STT
+    </div>
+    <div class="col-md-2 text-center">Tên</div>
+    <div class="col-md-1 text-center">Loại</div>
+    <div class="col-md-1 text-center">Trạng thái</div>
+    <div>#</div>
+  
+  </div>
+  <div id="orders">
+    <% search_params_for_link = params.fetch(:search, {}).permit! %>
+    <% @adjustments.each_with_index do |adjustment,i| %>
+      <%# Bây giờ bạn có thể truyền các biến tùy chỉnh vào partial %>
+      <%= render 'adjustment', adjustment: adjustment, search_params: search_params_for_link, index: i %>
+    <% end %>
+
+	<%#= render partial: 'order', collection: @orders, as: :order, search_params: search_params_for_link %>
+  </div>
+  
+
+  <div class="custom-pagination-container">
+    <%= raw(my_paginate(@adjustments)) %>
+  </div>
+
+  <div class="last-row mt-3">
+    <%= link_to "Insert", new_adjustment_path, class: "btn btn-primary" %>
+  </div>
+</div>  

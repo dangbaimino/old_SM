@@ -1,0 +1,42 @@
+<%# Mỗi sản phẩm là một hàng flexbox %>
+<div class="product-item d-flex align-items-start border-bottom py-2">
+  
+  <%# "Cột" STT và Checkbox %>
+  <div class="pt-1" style="width: 6%;">
+    <%= @group_patterns.offset_value + group_pattern_iteration.index + 1 %>
+  </div>    
+  <%# "Cột" Mã %>
+  <div style="width: 20%;">
+    <div >
+        <%= link_to group_pattern.code, edit_group_pattern_path(group_pattern)%>
+    </div>
+    <div >
+      <%= link_to "San pham", products_path(:code => group_pattern.code)%>
+    </div>
+  </div>
+  <div style="width: 8%;">
+    <%#= product.quantity %>
+  </div>
+  
+  <%# "Cột" Icon %>
+  <div class="text-center" style="width: 20%;">
+      <% if group_pattern.image.attached? %>
+        <%= image_tag group_pattern.image.variant(resize_to_limit: [180, 180]), class: "img-fluid rounded" %>
+      <% end %>
+  </div>
+  
+  <%# "Cột" SL Bán %>
+  <div class="fw-bold" style="width: 10%;">
+    Giá làm: <%= group_pattern.base_price%>              &nbsp;.VND
+  </div>
+  <div class="fw-bold" style="width: 10%;">
+     Giá bán:  <%= group_pattern.sell_price%>  &nbsp;.k
+  </div>
+  <div class="fw-bold" style="width: 20%;">
+    Kich thuoc: <%= group_pattern.group_size%> &nbsp;
+
+  </div>
+  <%# "Cột" Nhật ký %>
+ 
+  
+</div>

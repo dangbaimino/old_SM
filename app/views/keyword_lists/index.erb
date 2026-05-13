@@ -1,0 +1,23 @@
+<div class="search-container card card-body mb-4">
+  <h5 class="card-title">Generate Keywords</h5>
+ <%= form_with( url: generate_keywords_path, method: :post) do |form| %>
+    
+    <div class="row g-3 align-items-end">
+      <%# Cột cho trường Mã %>
+      <div class="col-md-3">
+        <%= form.label :code, "Mã", class: "form-label" %>
+        <%= form.text_field :keylists %>
+      </div>
+
+     
+      <%# Cột cho nút Search %>
+      <div class="col-md-auto">
+        <%= form.submit "Generate", class: "btn btn-primary" %>
+      </div>
+    </div>
+
+  <% end %>
+</div>
+  <div class="product-list-header d-flex align-items-center fw-bold border-bottom pb-2">
+    <%= @keylists %>
+  </div>

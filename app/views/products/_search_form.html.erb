@@ -1,0 +1,28 @@
+<%# app/views/products/_search_form.html.erb %>
+
+<div class="search-container card card-body mb-4">
+  <h5 class="card-title">Search Product</h5>
+ <%= form_with( url: products_path, method: :get) do |form| %>
+    
+    <div class="row g-3 align-items-end">
+      <%# Cột cho trường Mã %>
+      <div class="col-md-3">
+        <%= form.label :code, "Mã", class: "form-label" %>
+        <%= form.text_field :code, value: params.dig(:code), class: "form-control" %>
+      </div>
+
+      <%# Cột cho trường Tên %>
+      <div class="col-md-3">
+        <%= form.label :name, "Tên", class: "form-label" %>
+        <%= form.text_field :name, value: params.dig(:name), class: "form-control" %>
+      </div>
+      
+      
+      <%# Cột cho nút Search %>
+      <div class="col-md-auto">
+        <%= form.submit "Search", class: "btn btn-primary" %>
+      </div>
+    </div>
+
+  <% end %>
+</div>

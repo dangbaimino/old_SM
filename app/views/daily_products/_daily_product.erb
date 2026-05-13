@@ -1,0 +1,39 @@
+   <div class="order-item d-flex align-items-start py-2 border-bottom border-2 ">
+     <div class="pt-2 col-md-0-5">
+        <%= link_to daily_product.id.to_s.rjust(4, "0"), edit_daily_product_path(daily_product)%>  
+    </div>
+	
+	<div class="text-start me-1 col-md-0-5 p-1">
+		<%= link_to daily_product.name, edit_daily_product_path(:id => daily_product.id)%>&nbsp;
+    </div>
+ <div class="col-md-1 text-start ">	
+		<%= daily_product.source%>
+</div>
+<div class="col-md-10">
+<div class="d-flex flex-wrap"> 
+		<% daily_product.daily_product_lines.each do |dl| %>
+			<div class="p-2 m-1">
+			
+			<span class="fw-bold"><%= dl.product_code %>:</span>
+      <span><%= dl.quantity %></span>
+    	</div>
+		<%end%>
+
+		
+</div>
+<div class="d-flex flex-wrap"> 
+	<% grouped = daily_product.daily_product_lines.includes(:product).group_by do |line| %>
+      <%line.product.code.split("_").first %> 
+    <% end %>
+    <% grouped.each do |group_key, lines| %>
+      <%# Tính tổng quantity trong nhóm %>
+      <% total_quantity = lines.sum(&:quantity) %>
+
+      <%= group_key %><i>: <%= total_quantity %></i> &nbsp;
+      
+
+      
+    <% end %>
+</div>
+</div>
+</div>

@@ -1,0 +1,16 @@
+
+
+<h1>Tạo đơn hàng mới</h1>
+
+<%= form_with(model: @order) do |f| %>
+  <div class="mb-2">
+    <%= f.submit "Save", class: "btn btn-primary" %>
+    <%= link_to "Hủy", orders_path, class: "btn btn-light" %>
+  </div>
+  <%= render 'form', f: f %>
+
+  <div class="mt-2">
+    <%= f.submit "Save", class: "btn btn-primary" %>
+    <%= link_to "Hủy", orders_path, class: "btn btn-light" %>
+  </div>
+<% end %>

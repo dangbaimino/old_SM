@@ -1,0 +1,22 @@
+
+<div class="attr-detail-full" style="border-bottom: 1px dotted #D8D8D8; padding: 2px 0;width: 695px;">
+	
+	<div style="width: 120PX;float: left;padding-top: 3px;">
+		<%= text_field_tag "order_tasks_attributes[#{time}][product_code]", nil, :size => 10%>
+	</div>
+	
+	<div style="width: 60px;float: left; padding-top: 3px;" >
+		<%= text_field_tag "order_tasks_attributes[#{time}][quantity]", nil, :size => 2%>
+	</div>
+	<div style="width: 250px;float: left; padding-top: 3px;">
+		<%= text_field_tag "order_tasks_attributes[#{time}][detail]", nil, :size => 25%>
+	</div>
+	
+	<div style="width: 50px; float: left;">
+		<%= hidden_field_tag "order_tasks_attributes[#{time}][removed]", 0%>
+		<%= link_to "remove", '#', :class =>"remove_fields" %>
+	</div>
+	
+ 
+</div>
+

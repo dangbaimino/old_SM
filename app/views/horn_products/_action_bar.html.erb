@@ -1,0 +1,15 @@
+
+<div class="action-bar-wrapper mt-4 mb-4 d-flex justify-content-start align-items-center border-top pt-3">
+
+     <%= submit_tag "Save", class: "btn btn-primary me-2" %>
+     <% unless product.persisted? %>
+     <%= submit_tag "Similar", name: "SIMILAR", class: "btn btn-primary me-2" %>
+  <%= submit_tag "Clone", name: "CLONE", class: "btn btn-secondary me-2" %>
+  <%= submit_tag "Continues", name: "CONTINUTE", class: "btn btn-secondary me-2" %>
+    <% end %>
+  
+  <%# Nút Cancel cũng có thể dùng style của button %>
+  <%= link_to "Cancel", horn_products_path, class: "btn btn-light" %>
+
+</div>
+

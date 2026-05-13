@@ -1,0 +1,192 @@
+<div class="order-item d-flex align-items-start py-2 border-bottom border-2">
+
+  <div class="col-md-5 d-flex">
+    <div class="pt-2 col-md-0-5">
+      <%= check_box_tag "check_#{order.id}", order.id, false, data: { checkbox_select_all_target: "child", action: "checkbox-select-all#toggleParent" } %>
+      <%=  index + 1 %>.
+    </div>
+
+    <% if Order::QUICKORDERS.include? order.source %>
+    <div class="text-center col-md-2-5 quick-order">
+    <%else%>
+    <div class="text-center col-md-2-5 ">
+    <%end%>
+
+    
+      <div class=" fw-bold">
+        <%= link_to order.id.to_s.rjust(4, "0"), edit_order_path(order)%>  
+      </div>
+      <div> 
+        <span style="color: green; font-weight: bold;"><%= order.sell_price.to_i%> </span>
+        <i>(<span style="color: red; font-weight: bold;"><%= order.base_price.to_i%> </span>)</i>
+      </div> 
+     <div style="font-size: 11px;">  
+          <%= order.created_at.strftime("%d/%m")%>
+      </div>
+      <div style="font-size: 12px;" class="mt-1"> 
+         <i>Source: </i><%= order.source%>
+      </div>
+    
+    </div>
+    <div class="text-end me-1 col-md-3-5 p-1">
+      <% if order.is_vnpost %>
+         <div class=" fw-bold" style= "background-color: Grey;">  
+      <%else%>
+         <div class=" fw-bold">  
+      <%end%>
+      
+        <%= link_to order.name, edit_order_path(:id => order.id)%>&nbsp;
+        <% if order.order_count > 1 %>
+          <span style=" font-weight: bold; color: #0000CD; font-size: 16px;">
+            (<%= link_to order.order_count, orders_path(search: {phone: order.phone})%>)</span>
+        <%end%>
+      </div>
+      <div>
+        <%= order.state%>
+      </div> 
+      <div class="text-start">
+        SDT: <%= order.phone%>
+      </div> 
+      <% if order.state != "HUY" %>
+      <div >
+        <%= link_to "Hủy", huy_order_path(order, search: search_params)%>
+      </div>
+          <%end%>
+    </div>
+    
+
+    <div class="d-flex flex-wrap gap-2 col-md-5">
+
+    <% order.order_lines.each do |ol| %>
+      <div class="order-line-item-preview">
+        <% v_product = ol.product %>
+        
+        <div class="fw-bold small mb-1">
+          <% if !v_product.quantity.blank? && v_product.quantity > 0 && (order.source == "SHOPEE" ||  order.source == "SHOPEE2" ||  order.source == "SHOPEE6" ||  order.source == "TIKTOK") %>
+          
+              <i title="Hàng tồn hiện có" style=" color:red;">(<%= v_product.quantity%>)</i>
+          
+        <%end%>
+
+          <%= link_to v_product.code, products_path(code: v_product.code), target: "_blank" %> : <%= ol.quantity %>
+        </div>
+        
+        <div>
+          <%= image_tag(ol.order_line_image, class: "img-fluid") %>
+        </div>
+
+      </div>
+    <% end %>
+
+    </div>
+
+</div>
+<div class="col-md-7">
+    <div class="d-flex">
+      <div class="col-md-5 ">
+        <div class="hight-line-box1 p-2">
+          <div>
+        <%= raw(order.address)%>
+          </div>
+          <% if order.source == "ETSY" %>
+              <div>
+                Ioos Number : <%= order.ioos_number %>
+               </div> 
+              <div>      
+              Tracking: <%= order.tracking_id %>
+            </div>  
+           <% unless order.epacket_id.blank? %>
+              <div class="action-links">    
+           
+              <%= link_to "In tem", "https://cargo.epacket.vn/new-ui#/pages/print/#{order.epacket_id}/" + "%7B\%7D" , :target => "_blank" %>
+           
+            </div>            
+            <%end%>
+
+            <% unless order.shipping_fee.blank? %>
+            <div style="text-align: right;padding-top: 5px; font-weight: bold;">        
+              Phí ship: <span style="color: red;"><%= order.shipping_fee %> đ </span>
+            </div>            
+            <%end%>
+            <% unless order.packing_id.blank? %>
+              <% packing = Packing.where(:id => order.packing_id).first %>
+              <% unless packing.blank? %>
+                  <div style="text-align: right;padding-top: 5px;">       
+                    Ship ngày: <%= packing.created_at.strftime("%d/%m/%Y") %>
+                  </div>
+              <%end%>
+            <%end%>
+
+          <%end%>
+        </div>
+      </div>
+     <div class="col-md-6">
+        <div class="hight-line-box2 p-2">
+          <%= raw(order.comment)%>
+        </div>
+         <div class="mt-2">
+        <% unless order.chat_link.blank? %>   
+        <div class="action-links">        
+                    <%= link_to "Link gốc", order.chat_link, :target => "_blank"%> &nbsp;
+        </div>
+        <%end%>
+        <% if order.state != "CHO_DUYET" %>
+         <div class="action-links">      
+                  <%= link_to "Previous", previous_state_order_path(order)%> &nbsp;
+          </div>        
+        <%end%>
+        <% if order.state != "DA_XU_LY" %>
+           <div class="action-links">      
+                <%= link_to "Next" , next_state_order_path(order)%> &nbsp;
+          </div>      
+          <% if order.state == "CHO_DUYET" %>
+            <div class="action-links">      
+                <%= link_to "Next (Hàng sx)" , next_state_order_path(:id => order.id, :update_quantity => true)%> &nbsp;
+          </div>  
+          <%end%>
+        <%end%>
+        </div>
+      </div>
+      <div class="col-md-1">
+        
+        <div class="action-links">
+
+          <%= link_to "Clone", clone_order_path(order)%> 
+        </div>
+        
+        <%# if order.source == "ETSY" && order.epack_order.blank?%>
+        <% if order.source == "ETSY" %>
+
+          <div class="action-links">
+           <% if order.epack_order.blank?%>
+                <%= link_to "Epack", create_epack_order_path(:id => order.id, :page => params[:page], :state => @search.state) %>
+            <%end%>
+          </div>
+
+          
+
+        <%end%>
+        
+       
+
+      </div>
+    </div>
+    <% if order.source == "ETSY" %>
+   <div >
+    <hr>
+        <div > 
+              LH : <%= order.name%> - <%= order.address_1%>, <%= order.address_city%>, <%=order.address_state%>, <%= order.address_zipcode%>, <%= order.destination_country%>
+          </div>
+          <div > 
+            <% if order.is_vnpost == true %>
+              SG LINK
+            <%else%>
+              ISO
+            <%end%>
+             - Khai báo HQ : <%= order.title%>, SL: <%= order.quantity%>, HS code: <%= order.hs_code%>
+          </div>
+     
+    </div>
+    <%end%>
+  </div>
+</div>

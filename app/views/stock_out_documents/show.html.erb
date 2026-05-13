@@ -1,0 +1,96 @@
+<div class="container-fluid py-3">
+  <% if flash[:alert].present? %>
+  <div class="alert alert-danger">
+    <%= flash[:alert] %>
+  </div>
+<% end %>
+
+<% if flash[:notice].present? %>
+  <div class="alert alert-success">
+    <%= flash[:notice] %>
+  </div>
+<% end %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Phiếu xuất kho <%= @document.number %></h3>
+
+  <div class="btn-group">
+    <% if @document.draft? %>
+      <%= link_to "Sửa", edit_stock_out_document_path(@document), class: "btn btn-outline-primary" %>
+      <%= button_to "Duyệt phiếu", approve_stock_out_document_path(@document),
+            method: :post,
+            form: { data: { turbo_confirm: "Xác nhận duyệt phiếu này?" } },
+            class: "btn btn-success" %>
+    <% end %>
+    <%= link_to "Danh sách", stock_out_documents_path, class: "btn btn-outline-secondary" %>
+  </div>
+</div>
+
+<div class="row mb-3">
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-header">
+        Thông tin chung
+      </div>
+      <div class="card-body">
+        <p><strong>Số phiếu:</strong> <%= @document.number %></p>
+        
+        <p><strong>Kho xuất:</strong> <%= @document.warehouse&.name %></p>
+        <p><strong>Trạng thái:</strong>
+          <span class="badge bg-<%= @document.approved? ? 'success' : 'secondary' %>">
+            <%= @document.status %>
+          </span>
+        </p>
+        <p><strong>Lý do:</strong> <%= @document.reason_code.presence || "-" %></p>
+        <p><strong>Ghi chú:</strong><br><%= simple_format(@document.note) %></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-header">
+        Thông tin duyệt
+      </div>
+      <div class="card-body">
+        <p><strong>Người tạo:</strong> <%= @document.created_by&.name %></p>
+        <p><strong>Thời gian tạo:</strong> <%= l @document.created_at %></p>
+        <p><strong>Người duyệt:</strong> <%= @document.approved_by&.name || "-" %></p>
+        <p><strong>Thời gian duyệt:</strong>
+          <%= @document.approved_at ? l(@document.approved_at) : "-" %>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-3">
+  <div class="card-header">
+    Dòng sản phẩm
+  </div>
+  <div class="card-body p-0">
+    <table class="table table-sm mb-0">
+      <thead>
+        <tr>
+          <th>Mã sản phẩm</th>
+          <th>Sản phẩm</th>
+          <th class="text-end">Số lượng</th>
+          <th class="text-end">Đơn giá</th>
+          <th class="text-end">Thành tiền</th>
+          <th>Ghi chú</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @document.stock_out_lines.each do |line| %>
+          <tr>
+            <td><%= line.product_code %></td>
+            <td><%= line.product&.name %></td>
+            <td class="text-end"><%= line.quantity %></td>
+            <td class="text-end"><%= line.unit_price %></td>
+            <td class="text-end"><%= line.amount %></td>
+            <td><%= line.note %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

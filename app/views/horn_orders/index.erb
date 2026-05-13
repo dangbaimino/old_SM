@@ -1,0 +1,94 @@
+<div class="mb-3">
+  <%= render 'notification_bar' %>
+</div>
+
+<% horn_packings = HornPacking.all%>
+
+<div class="order-list-container">
+<% unless horn_packings.blank? %>
+  <h3>Chốt tiền gửi hàng</h3>
+
+  <% horn_packings.each do |hp| %>
+  <div class="d-flex align-items-center border-bottom pb-2">
+    <div  class="col-md-2  ">Ngày: <%= hp.created_at.strftime("%d/%m/%Y")%> - </div>
+    <div  class="col-md-3 fw-bold"> Tổng tiền: <%=(hp.shipping_fee/1000).to_i.to_s.gsub(/(\d)(?=(?:\d{3})+(?!\d))/, '\1.')%> .k / Tổng order <%= hp.total_order %> </div>
+    <div  class="col-md-3 fw-bold" style=" color: red;" title="tiền hàng">(<%=hp.base_price.to_i.to_s.gsub(/(\d)(?=(?:\d{3})+(?!\d))/, '\1.') %>) 
+    </div>
+  </div>
+  <%end%>
+
+<%end%>
+</div>  
+
+  <% non_packing_orders = HornOrder.where(" horn_packing_id is NULL " ).all %>
+  <% total_sales = 0 
+    total_fee = 0 
+    total_base_price = 0
+  %>
+  <% no_price = 0 %>
+  <% non_packing_orders.each do |npo| %>
+    <% total_fee += npo.shipping_fee if !npo.shipping_fee.blank? %>
+    <% total_sales += 1 %>
+    <% if npo.base_price.blank? || npo.base_price < 10%>
+      <% no_price += 1 %>
+    <%else%>
+      <% total_base_price += npo.base_price  %>
+    <%end%>
+  <%end%>
+<div class="d-flex ">
+ <div  class="col-md-3  ">
+  Tiền ship hiện tại <%= (total_fee/1000).to_i.to_s.gsub(/(\d)(?=(?:\d{3})+(?!\d))/, '\1.') %> / <%= total_sales %> - <span style=" color: red; font-weight: bold">(<%=total_base_price.to_i.to_s.gsub(/(\d)(?=(?:\d{3})+(?!\d))/, '\1.') %>) / <%=no_price%> </span>
+  </div>
+  <div  class="col-md-3  ">
+    <%= link_to "Pack", pack_shipping_fee_horn_orders_path%>
+  </div>
+
+</div> 
+
+<div class="mb-3">
+  <%= render 'search_form_and_filters' %>
+</div>
+
+
+
+
+
+ <div class="last-row mt-3">
+    <%= link_to "Insert", new_horn_order_path, class: "btn btn-primary" %>
+  </div>
+<div class="custom-pagination-container">
+  <%= raw(my_paginate(@horn_orders)) %>
+</div>
+
+ 
+<div class="order-list-container">
+  <h3>Danh sách đơn hàng</h3>
+
+  <%# Thanh công cụ check/uncheck %>
+ 
+
+  <%# Hàng tiêu đề (thay thế cho <thead>) %>
+  <div class="product-list-header d-flex align-items-center fw-bold border-bottom pb-2">
+    <div style="width: 5%;">
+      <%#= check_box_tag "parent", nil, false, data: { checkbox_select_all_target: "parent", action: "checkbox-select-all#checkAll" } %> STT
+    </div>
+    <div style="width: 8%;" class="text-center">Mã</div>
+    <div style="width:13%;"class="text-center">Tên</div>
+    <div style="width: 20%;" class="text-center">Sản phẩm</div>
+    <div style="width: 25%;" class="text-center">Địa chỉ</div>
+    <div style="width: 25%;" class="text-center">Ghi chú</div>
+    <div style="width: 7%;">#</div>
+  
+  </div>
+  <div id="orders">
+	<%= render partial: 'horn_order', collection: @horn_orders, as: :horn_order %>
+</div>
+  
+
+<div class="custom-pagination-container">
+  <%= raw(my_paginate(@horn_orders)) %>
+</div>
+
+  <div class="last-row mt-3">
+    <%= link_to "Insert", new_order_path, class: "btn btn-primary" %>
+  </div>

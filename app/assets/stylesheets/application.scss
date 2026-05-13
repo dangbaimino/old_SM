@@ -1,0 +1,9 @@
+// 1. Import Bootstrap's SASS
+@import "trix/dist/trix";
+@import "bootstrap/scss/bootstrap";
+
+@import "bootstrap-icons/font/bootstrap-icons";
+@import "login"; // Thêm dòng này vào
+@import "custom";
+//@import "style";
+@import "mobi";

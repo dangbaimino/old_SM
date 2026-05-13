@@ -1,0 +1,8 @@
+<h1>Sửa sản phẩm</h1>
+<%= form_with(model: @group_pattern) do |form| %>
+  <%= render 'group_patterns/action_bar', group_pattern: @group_pattern %>
+  <div class="form-fields">
+    <%= render partial: "form", locals: { f: form } %>
+  </div>
+  <%= render 'group_patterns/action_bar', group_pattern: @group_pattern %>
+<% end %>

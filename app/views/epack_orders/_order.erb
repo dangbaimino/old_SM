@@ -1,0 +1,89 @@
+  <% v_order = order.v_order %>
+  <% unless v_order.blank? %>
+<div class="d-flex border-bottom border-2">
+
+    <div class="col-md-0-5"> 
+       <%= check_box_tag "order_ids_#{order.id}", order.id, false, data: { checkbox_select_all_target: "child", action: "change->checkbox-select-all#update" } %>
+      <%= @epack_orders.offset_value + order_iteration.index + 1 %>
+    </div>
+    <div class="col-md-1 py-1"> 
+      <%= order.id%>  
+    </div>
+    <div class="col-md-1-5 py-1"> 
+      <div class='fw-bold'>
+        <%= v_order.name %>&nbsp;
+      </div>
+      <div>
+        <%= order.state%>  
+      </div>
+    </div>
+    <div class="col-md-2 py-1 me-2"> 
+      <% v_order.order_lines.each do |ol| %>
+      <div class="fw-bold text-end py-1">
+          <%= link_to ol.product.code, products_path(:code => ol.product.code), :target => "_blank"%> : <%=ol.quantity%>
+      </div>  
+      <div>
+        <%= image_tag(ol.order_line_image, class: "order-image")%>
+      </div>
+    <%end%>
+    </div>
+    <div class="col-md-3-5 ps-2">
+      <div class="mb-3">
+        <%= v_order.address_1%> - <%= v_order.address_city%> - <%= v_order.address_state%> - <%= v_order.address_zipcode%> - <%= v_order.destination_country%>
+      </div>
+      <div class="mb-1">
+        Epack: <%= order.tracking_id %> 
+      </div>
+      <div class="mb-1">
+        UPS:            
+            <%= link_to "#", data: {controller: "clipboard", action: "click->clipboard#copy", clipboard_text_value: v_order.tracking_id   } do %>
+            <b>&nbsp;<%= v_order.tracking_id %></b>
+          <% end %>
+      </div>
+      <div class="mb-2 fw-bold">
+        Order Status: 
+            <% if v_order.state == "CHO_DUYET" %>
+              <span style = "color: red" > Đang làm </span>
+            <%elsif v_order.state == "MOI_TAO" %>
+              <span style = "color: Blue"   > Chờ đóng gói  </span>
+              
+            <% else %>
+              <span style = "color: Blue"   > Hoàn Thành  </span>
+              
+            <%end%> 
+      </div>
+      <div class="fw-bold">
+        Order Date: <%= v_order.created_at.strftime("%d/%m/%Y")%>
+      </div>
+
+    </div>
+    <div class="col-md-3  py-1">
+      <div class="order-comment">
+        <%= raw(v_order.comment)%>
+      </div>
+
+      
+      <% unless v_order.chat_link.blank? %>
+      <div >            
+        <%= link_to raw("<b>Message</b>"), v_order.chat_link, :target => "_blank"%> &nbsp;
+      </div>
+      <%end%>
+      
+
+      <% if order.state != "CHO_DUYET" %>
+      <div > 
+
+      <%= link_to "Previous", previous_epack_order_path(order),class: "state-link"%> &nbsp;
+      </div>
+      <%end%>
+      <% if order.state != "DA_XU_LY" %>
+      <div > 
+      <%= link_to "Next", next_epack_order_path(order),class: "state-link"%> &nbsp;
+      </div>
+      <%end%>
+   </div>
+   
+  </div>
+   <%end%>
+ 
+

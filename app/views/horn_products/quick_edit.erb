@@ -1,0 +1,74 @@
+<%= form_for @product, :as => :product, :url => quick_update_product_path(@product), :html => {:method => :put} do |f| %>
+    <div>
+      <div class="row">
+	<div class="attr-label"> Tên sản phẩm </div>
+	<div class="attr-detail"> <%= f.text_field :name %></div>
+</div>
+<div class="row">
+	<div class="attr-label"> Quantity </div>
+	<div class="attr-detail"> 
+	
+			<%= f.text_field :quantity %>
+		
+	</div>
+	<div class="attr-label"> Min Quantity </div>
+	<div class="attr-detail"> 
+		
+			<%= f.text_field :min_quantity, {:size => 5} %>
+		
+	</div>
+	<div class="attr-label"> Trạng thái </div>
+	<div class="attr-detail"> 
+		
+			<%= f.check_box :status %>
+		
+	</div>
+</div>
+<div class="row">
+	<div class="attr-label"> Sources </div>
+	<div class="attr-detail"> <%= f.text_field :sources, {:size => 100} %></div>
+</div>
+ 	
+<div class="row">
+	<div class="attr-label">Nhóm sản phẩm</div>
+	<div class="attr-detail reload">
+		<%= f.select :product_group, [["-- Nhóm sản phẩm --", nil]] + product_group_options, {}, {:object_name => f.object.class.name}%>
+	</div>
+	<div class="attr-label">Loại sản phẩm</div>
+	<div class="attr-detail" id="product_type">
+		
+		<%= f.select :product_type_id, [["-- Loại sản phẩm --", nil]] + ProductType.where(:product_group => @product.product_group).collect{|p| [p.name, p.id]} %>
+	</div>
+</div>
+<div class="row">
+	<div class="attr-label">Mô tả</div>
+	<div class="attr-detail">
+		<%= f.text_area :description %>
+		</div>
+</div>
+ </div>
+    <div>
+      <%= submit_tag "Save" %>
+     <%= link_to "Cancel", products_path %>
+    </div>
+
+<% end %>
+ <script>
+	jQuery(function ($) {
+	
+        $(".reload").change(function () {
+            var product_group = $(this).find('option:selected').val();
+            var object_name = $(this).find('select').attr("object_name")
+            jQuery.ajax({
+                url:"<%=update_product_type_publics_path%>",
+                type:"GET",
+                data:{
+                    "product_group":product_group,
+                    "object_name":object_name
+                },
+                dataType:"script"
+            });
+        });
+    })
+
+ </script>

@@ -1,0 +1,33 @@
+<%# FLASH MESSAGES %>
+<% flash.each do |key, message| %>
+  <% bootstrap_class =
+      case key.to_sym
+      when :notice then "alert alert-success"
+      when :success then "alert alert-success"
+      when :alert then "alert alert-danger"
+      when :error then "alert alert-danger"
+      else "alert alert-info"
+      end
+  %>
+
+  <div class="<%= bootstrap_class %> alert-dismissible fade show" role="alert">
+    <%= message %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+<% end %>
+
+<%# OBJECT ERRORS %>
+<% if local_assigns[:object].present? && object.errors.any? %>
+  <div class="alert alert-danger">
+    <strong>Không thể lưu dữ liệu:</strong>
+
+    <ul class="mt-2 mb-0">
+      <% object.errors.messages.each do |attribute, messages| %>
+        <% messages.each do |msg| %>
+          <li><%= msg %></li> 
+          <%# chỉ hiển thị message, KHÔNG hiển thị tên thuộc tính để tránh trùng %>
+        <% end %>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

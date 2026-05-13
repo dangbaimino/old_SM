@@ -1,0 +1,45 @@
+ <% @products.each_with_index do |product, i| %>
+	<div style="width: 950px; float: left; padding: 10px 0;  border-bottom: 2px solid #979494;">
+		<div style="width: 950px; float: left; padding: 10px 0; ">
+		<div class="no-detail"> 
+			<%= check_box_tag "check_#{i}", product.id, false, :onClick=>"update_check($(this), check_ids);" %>
+			<%= link_to @products.offset_value + i + 1, edit_product_path(:id => product.id)%>&nbsp;		
+		</div>
+        
+			<div style="float: left;width: 130px; padding-top: 5px;"> 
+				<%= link_to product.code, edit_product_path(:id => product.id)%>   
+				</div>  
+			
+		 <div style="float: left;width: 230px;"> 
+         
+          <%= link_to product.name, edit_product_path(:id => product.id)%>&nbsp;
+			
+		   
+           </div>
+         <div style="float: left;width: 50px; padding-left: 10px;"> 
+			<%= best_in_place product, :quantity, :type => :input, :path => quick_update_product_path(product), :html => {:color => "red"} %>
+		</div>
+           <div class="icon-detail"> 
+           &nbsp;
+				<%=  raw(image_tag product.base_image_url, :size => "80x60")%> 
+			</div>
+          
+           <div style="float: left;width: 110px; padding:0 10px;"> 
+				
+			</div>
+			 <div style="float: left;width: 260px;">
+			</div>
+        </div>
+   	
+      </div>
+  <% end %>
+  
+			
+			
+			
+			
+			
+			
+			
+			
+

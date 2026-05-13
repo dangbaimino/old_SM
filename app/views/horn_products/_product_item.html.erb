@@ -1,0 +1,68 @@
+<%# Mỗi sản phẩm là một hàng flexbox %>
+<div class="sing-item d-flex align-items-start border-bottom py-2">
+  
+  <%# "Cột" STT và Checkbox %>
+  <div class="pt-1 col-md-1">
+    <%= check_box_tag "horn_product_ids_#{horn_product.id}", horn_product.id, false, data: { checkbox_select_all_target: "child", action: "change->checkbox-select-all#update" } %>
+    <%= @horn_products.offset_value + horn_product_iteration.index + 1 %>
+  </div>
+  
+  <%# "Cột" Mã %>
+  <div class="col-md-1-5">
+    <div >
+      <%= link_to horn_product.code, edit_horn_product_path(horn_product) %>
+    </div>
+
+    <div >
+      Dài: <%= horn_product.length%>
+    </div>
+
+    <div >
+      Rộng: <%= horn_product.width %>
+      </div>
+
+    <div >
+      Mã gốc: <%= horn_product.base_code%>
+      </div>
+
+    <div >
+      Mã con: <%= horn_product.sub_code %>
+       </div>
+
+    <div  >
+    <%= link_to "Clone", clone_horn_product_path(horn_product) %>
+    </div>
+  </div>
+  <%# "Cột" Tên - flex-grow-1 sẽ tự chiếm hết không gian còn lại %>
+  <div class="col-md-4">
+    <%= horn_product.name %>
+  </div>
+
+  
+  
+  <%# "Cột" Icon %>
+  <div class="col-md-1-5">
+    <% unless horn_product.base_image_url.blank? %>
+      <%= image_tag(horn_product.base_image_url, { size: '150x150' }) %>
+    <% end %>
+  </div>
+  
+  <%# "Cột" SL Bán %>
+  <div class="col-md-3">
+    <div class="d-flex flex-wrap fw-bold "> 
+      Size: <%= horn_product.product_size %> --  Giá gốc: <%= horn_product.base_price%>
+    </div>
+      <div class="d-flex flex-wrap" title="Tồn kho: <%= horn_product.quantity %> / Tổng bán: <%= horn_product.order_count %>"> 
+       Tồn kho: <%= horn_product.quantity %> / <i>( đã bán: <%= horn_product.order_count %>)</i>
+    </div>
+    <div class="d-flex flex-wrap"> 
+        <%= horn_product.position %>
+    </div>
+    
+      
+
+    </div>
+  
+ 
+  
+</div>

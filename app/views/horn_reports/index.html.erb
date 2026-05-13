@@ -1,0 +1,136 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Báo cáo Đơn hàng</h1>
+  <div class="btn-group">
+    <%= link_to "Tháng này", horn_reports_path(range: 'this_month'), class: "btn btn-outline-primary #{@current_range == 'this_month' ? 'active' : ''}" %>
+    
+    <%= link_to "30 ngày qua", horn_reports_path(range: 'last_30_days'), class: "btn btn-outline-primary #{@current_range == 'last_30_days' ? 'active' : ''}" %>
+    <%= link_to "Năm nay", horn_reports_path(range: 'this_year'), class: "btn btn-outline-primary #{@current_range == 'this_year' ? 'active' : ''}" %>
+    <%= link_to "Năm trước", horn_reports_path(range: 'last_year'), class: "btn btn-outline-primary #{@current_range == 'last_year' ? 'active' : ''}" %>
+  </div>
+</div>
+
+<div class="monthly-links-container my-4">
+  <ul class="nav nav-pills">
+    <%# Gọi helper để lấy danh sách 12 tháng %>
+    <% monthly_report_links.each do |month_date| %>
+      <li class="nav-item">
+        <%
+         
+          month_param = month_date.strftime('%Y-%m')
+         is_active = params[:month] == month_param
+        %>
+        <%= link_to month_date.strftime('Tháng %-m/%Y'), 
+                    horn_reports_path(month: month_param), 
+                    class: "nav-link #{'active' if is_active}" %>
+      </li>
+    <% end %>
+  </ul>
+</div>
+
+<%# Phần 1: Overview %>
+<div class="card mb-4">
+  <div class="card-header">Tổng quan</div>
+  <div class="d-flex">
+    <div class="col-md-3 d-flex">
+      <div class="col-md-8 fw-bold">
+        Tổng đơn:
+      </div>
+      <div class="col-md-4 p-s-1">
+        <%= @report[:overview][:total_orders] %>
+      </div>
+    
+    </div>
+    <div class="col-md-3 d-flex">
+      <div class="col-md-8 fw-bold">
+        Tổng sản phẩm
+      </div>
+      <div class="col-md-4 p-s-1">
+        <%= @report[:overview][:total_products] %>
+      </div>
+    </div>
+    <div class="col-md-6">
+      &nbsp;
+    </div>
+   </div>
+   <div class="d-flex" >
+    <div class="col-md-3 d-flex">
+      <div class="col-md-8 fw-bold">
+        Tiền ship
+      </div>
+      <div class="col-md-4 p-s-1">
+        <%= @report[:overview][:total_shipping] %>
+      </div>
+    </div>
+    <div class="col-md-3 d-flex">
+      <div class="col-md-8 fw-bold">
+        Tiền hàng
+      </div>
+      <div class="col-md-4 p-s-1">
+        <%= @report[:overview][:total_revenue] %>
+      </div>
+    </div>
+    <div class="col-md-3 d-flex">
+      <div class="col-md-6 fw-bold">
+        Tiền blank
+      </div>
+      <div class="col-md-6 p-s-1">
+        <%=@report[:total_blank]  %>
+      </div>
+    </div>
+     <div class="col-md-3">
+      &nbsp;
+    </div>
+  </div>
+</div>
+
+<%# Phần 2: Thống kê sản phẩm đơn lẻ %>
+<div class="card mb-4">
+  <div class="card-header">Thống kê chi tiết theo Sản phẩm Đơn lẻ</div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th width="4%">Tồn kho</th>
+        <th width="5%">Mã</th>
+        <th width="8%">Tổng bán</th>
+        <th>Chi tiết SET</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @report[:base_product_stats].sort_by { |_code, data| -data[:total_sold] }.each do |code, data| %>
+        <tr>
+          <% horn_product = HornProduct.where("code LIKE  '#{code}'").first %>
+          <td title="Hàng tồn kho">
+              <%= horn_product.quantity  if !horn_product.blank?%>
+          </td>
+          <td ><%= code %></td>
+          <td><%= data[:total_sold] %>
+              <i>(<%= data[:total_sold] * horn_product.base_price if !horn_product.blank? && !horn_product.base_price.blank? %> ) </i>
+
+          </td>
+          <td>
+            <div class="d-flex flex-wrap">
+            <% if data[:sold_in].any? %>
+              <% data[:sold_in].each do |composite_code, qty| %>
+                <div style="width: 130px; " class="m-1"><%= composite_code %>: <%= qty %></div>
+                 
+                <% end %>
+             
+            <% end %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<%# Phần 3: Thống kê sản phẩm SET/Gộp %>
+<div class="card">
+  <div class="card-header">Thống kê SET</div>
+  <div class="d-flex flex-wrap">
+    <% @report[:composite_product_stats].sort_by { |_code, qty| _code }.each do |code, qty| %>
+        <div style="width: 130px; " class="m-1"><b><%= code %>:</b> <%= qty %></div>
+          
+      <% end %>
+   </div> 
+</div>

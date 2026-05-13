@@ -1,0 +1,43 @@
+<div class="nested-fields order-line-item" data-controller="order-line">
+  <div class="row align-items-start">
+     <%# Cột Mã sản phẩm %>
+    <div class="col-md-2">
+     
+      <div class="input-group">
+        <%= form.text_field :product_code, class: 'form-control form-control-sm', data: { order_line_target: "productCodeInput" } %>
+        <button type="button" data-action="click->order-line#checkCode" class="btn btn-secondary btn-sm">Check</button>
+      </div>
+      <%# Target để hiển thị thông báo text (Mã đúng/sai) %>
+      <div data-order-line-target="textResult" class="mt-2"></div>
+    </div>
+    
+    <%# Cột Số lượng và Giá %>
+    <div class="col-md-3">
+      <div class="row">
+        <div class="col-6">
+          
+           <%= form.text_field :quantity, class: 'form-control form-control-sm' %>
+        </div>
+        <div class="col-6">
+           
+            <%= form.text_field :sell_price, class: 'form-control form-control-sm' %>
+        </div>
+      </div>
+    </div>
+
+    <%# Cột Upload Ảnh %>
+    <div class="col-md-4">
+   
+      <%= form.file_field :image, class: 'form-control form-control-sm' %>
+      <%# Target để hiển thị ảnh sản phẩm tìm thấy %>
+      <div data-order-line-target="imageResult" class="mt-2"></div>
+    </div>
+    
+    <%# Nút xóa dòng %>
+    <div class="col-md-1 align-self-center text-end">
+      <%= form.hidden_field :_destroy %>
+      <button type="button" data-action="order-line#remove" class="btn btn-danger btn-sm">Xóa</button>
+    </div>
+
+  </div>
+</div>

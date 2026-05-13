@@ -1,0 +1,8 @@
+<h1>Tạo mới sản phẩm</h1>
+<%= form_with(model: @horn_product) do |form| %>
+  <%= render 'action_bar', product: @horn_product %>
+  <div class="form-fields">
+    <%= render partial: "form", locals: { f: form } %>
+  </div>
+  <%= render 'action_bar', product: @horn_product %>
+<% end %>

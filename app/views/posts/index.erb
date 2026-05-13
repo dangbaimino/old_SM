@@ -1,0 +1,176 @@
+<div class="my-post">
+<%= form_for @post, :as => :post, :url => posts_path(@post), :html => {:multipart => true} do |f| %>
+	<div class="post-text">
+	<%= f.text_area :name, :placeholder => "What's on your mind?"%>
+	</div>
+
+	<div class="post-row">
+
+		<div style="width: 400px; float: left;">
+		<%= file_field_tag 'files[]', multiple: true %>
+			
+		</div>
+		
+		 <%= submit_tag "Post" %>
+
+	</div>
+
+
+<% end %>
+	
+</div>
+<div style=" width: 730px; float: left;">
+<div style=" width: 680px; float: left;">
+ <div style=" width: 350px; float: right; margin: 5px;">
+	<%= paginate @posts %>
+</div>
+</div>
+<% @posts.each do |post| %>
+<div class= "post-detail <%= post.to_user_id == current_user.id ? 'assign-to-me' : '' %>" id = "post_<%=post.id%>">
+	<div class="post-row  poster">
+            <%= link_to "X  ", update_state_post_path(:id => post.id, :page => params[:page], :state => "LOAI"),:style => "color: red"%>
+		<%= User.find(post.poster_id).login%> <span class="post-time"> <%= post.created_at.strftime("%H h:%M Ngày %d/%m")%></span>
+<% unless post.state.blank? %>
+			<span style="color: red">&nbsp;&nbsp;&nbsp;Trạng thái: <%=post.state%></span>
+		<%end%>
+	</div>
+	<div class="post-row" id = "post_notice_<%=post.id%>">
+		
+			<div class="post-line">
+				<div class="post-line">
+					<%= raw(post.name)	%>
+				</div>
+				<div class="post-line">
+
+					<% post.bssets.each do |bsset| %>
+					 <%= link_to raw(image_tag bsset,  style: "max-width: 200px"), "#", {:onClick => "select_image(#{bsset.id}, #{post.id});return false;"}%>
+<%= check_box_tag "bsset_ids[]", bsset.id,false,  {:onClick=>"update_post_form('add_photos_for_#{post.id}');", :id => "bsset_#{bsset.id}" }%>
+					
+					<%end%>
+					
+				</div>
+				
+			</div>
+		
+		<div class="post-control">
+<% if post.state=="LUU" || post.state == "DA_XU_LY"%>
+					<%= link_to "Active", update_state_post_path(:id => post.id, :page => params[:page], :state => nil)%> 
+				<%else%>
+					
+				<% unless post.bssets.blank?%>
+						<%= link_to "Edit", edit_post_path(post)%> <br>
+						
+<%#= link_to "Slide show", public_slideshow_public2s_path(:post_id => post.id),:target => "_blank"%>					
+	
+				<%end%>
+					<%= link_to "Đã xử lý", update_state_post_path(:id => post.id, :page => params[:page], :state => "DA_XU_LY"),:style => "color: red"%> <br>
+					<%= link_to "Lưu", update_state_post_path(:id => post.id, :page => params[:page], :state => "LUU"),:style => "color: red"%> 
+					
+					
+			<%end%>
+		
+		</div>	
+	</div>
+	<div class="post-row comment" id="post_comment_<%=post.id%>">
+		<%= render :partial => "publics/post_comment", :locals => {:post => post} %>
+	loading-image
+	</div>
+</div>
+<%end%>
+
+<div style=" width: 680px; float: left;">
+ <div style=" width: 350px; float: right; margin: 5px;">
+	<%= paginate @posts %>
+</div>
+</div>
+</div>
+<%# if current_user.role_id == 1 %>
+<div style="width: 180px;float: left">
+	<%= link_to raw("<div style='width: 180px;padding: 5px; font-weight: bold; color: Navy;float: left; margin-bottom: 3px; background-color: Burlywood'>Normal Link</div>"), posts_path %>
+	<%#= link_to raw("<div style='width: 180px;padding: 5px; font-weight: bold; color: Navy;float: left; background-color: Burlywood'>System Notice</div>"), posts_path(:tab => "SYSTEM") %>
+	<%= link_to raw("<div style='width: 180px;padding: 5px; font-weight: bold; color: Navy;float: left; margin-bottom: 3px; background-color: Burlywood'>Đã xử lý</div>"), posts_path(:state => "DA_XU_LY") %>
+	<%= link_to raw("<div style='width: 180px;padding: 5px; font-weight: bold; color: Navy;float: left; margin-bottom: 3px; background-color: Burlywood'>Lưu</div>"), posts_path(:state => "LUU") %>
+</div>
+<%#end%>
+<!---
+<%#= render :partial => "publics/posts" %>
+<div id="more_post">
+	<%#= render :partial => "publics/more_post" %>
+
+</div>
+-->
+<% unless @scrollto.blank? %>
+	<script>
+		$('html, body').animate({
+	scrollTop: $("#post_<%=@scrollto%>").offset().top
+		}, 20);
+		
+	</script>
+
+<%end%>
+<script>
+
+function select_image(bsset_id, post_id)
+{
+	
+	if ($("#bsset_" + bsset_id).is(':checked')) {
+	
+$("input#bsset_" + bsset_id).prop('checked',false);
+	}
+	else
+	{
+	
+$("input#bsset_" + bsset_id).prop('checked',true);
+	}
+	var element= $("#add_photos_for_"+post_id);
+	if (element.is(':visible')) {
+//                element.hide();
+
+
+        } else {
+                element.show();
+
+        }
+
+	
+}
+function update_post_form(element_id)
+{
+	var element= $("#"+element_id);
+	if (element.is(':visible')) {
+//                element.hide();
+
+
+        } else {
+                element.show();
+
+        }
+
+}
+function toogle_element(element_id)
+{
+	var element = $("#"+element_id);
+	
+	if (element.is(':visible')) {
+		element.hide();
+		
+		
+	} else {
+		element.show();
+		
+	}
+}
+$(function () {
+        $("#loading-image").ajaxStart(function () {
+            $(this).show();
+        });
+
+        $("#loading-image").ajaxStop(function () {
+            $(this).hide();
+        });
+
+       
+    });
+    
+
+</script>

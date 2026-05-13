@@ -1,0 +1,22 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2 class="text-center mb-4">Đăng nhập hệ thống SM</h2>
+
+    <%# Form này bây giờ không cần model object %>
+    <%= form_with url: login_path, scope: :session do |form| %>
+      <div class="mb-3">
+        <label for="login" class="form-label">Tên đăng nhập</label>
+        <input type="text" name="login" id="login" class="form-control form-control-lg">
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Mật khẩu</label>
+        <input type="password" name="password" id="password" class="form-control form-control-lg">
+      </div>
+
+      <div class="d-grid">
+        <input type="submit" name="commit" value="Đăng nhập" class="btn btn-primary btn-lg">
+      </div>
+    <% end %>
+  </div>
+</div>

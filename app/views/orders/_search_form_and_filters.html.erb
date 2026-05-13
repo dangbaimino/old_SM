@@ -1,0 +1,117 @@
+<div class="top-search card">
+  <div class="card-header d-flex align-items-center">
+    <i class="bi bi-search me-2"></i>
+    <h5 class="mb-0">SEARCH ORDERS</h5>
+  </div>
+  <div class="card-body">
+    <%= form_with(scope: :search, url: orders_path, method: :get) do |form| %>
+      <div class="row g-3">
+        <%# Cột bên trái %>
+        <div class="col-md-4">
+          <div class="row">
+            <div class="col-4 col-md-2 text-end"><%= form.label :name, "Tên" %></div>
+            <div class="col-8">
+              <%= form.text_field :name, value: @search.name, class: "form-control form-control-sm" %>    
+            </div>
+          </div>
+          <div class="row mt-2">
+            <div class="col-4 col-md-2 text-end"><%= form.label :phone, "Phone" %></div>
+             <div class="col-8">
+              <%= form.text_field :phone, value: @search.phone, class: "form-control form-control-sm" %>    
+            </div>
+            
+          </div>
+          <div class="row mt-2">
+            <div class="col-4 col-md-2 text-end"><%= form.label :tracking, "Tracking" %></div>
+            <div class="col-8">
+              <%= form.text_field :tracking, value: @search.tracking, class: "form-control form-control-sm" %>    
+            </div>
+          </div>
+          <div class="row mt-2">
+            <div class="col-4 col-md-2 text-end"><%= form.label :id, "Id" %></div>
+            <div class="col-8">
+              <%= form.text_field :id, value: @search.id, class: "form-control form-control-sm" %>    
+            </div>
+          </div>
+        </div>
+
+        <%# Cột bên phải %>
+        <div class="col-md-6">
+          <div class="row">
+            <div class="col-4 col-md-2 text-end"><%= form.label :state, "Trạng thái" %></div>
+            <div class="col-8">
+                <%= form.select :state, 
+                      Order::STATUSES, 
+                      { selected: @search.state, include_blank: 'Tất cả' }, 
+                      { class: 'form-select form-select-sm' } %>
+            </div>
+          </div>
+          <div class="row mt-2">
+            <div class="col-4 col-md-2 text-end"><%= form.label :date_range, "Ngày tạo" %></div>
+            <div class="col-8">
+                <%= form.select :date_range, 
+                      Order::DATE_RANGES.keys, 
+                      { selected: @search.date_range, include_blank: 'Tất cả' }, 
+                      { class: 'form-select form-select-sm' } %>
+            </div>
+            
+          </div>
+          <div class="row mt-2">
+            <div class="col-4 col-md-2 text-end"><%= form.label :source, "Nguồn" %></div>
+            <div class="col-8">
+                <%= form.select :source, 
+                      Order::SOURCES, 
+                      { selected: @search.source, include_blank: 'Tất cả' }, 
+                      { class: 'form-select form-select-sm' } %>
+            </div>
+            
+
+            
+          </div>
+          <div class="row mt-2">
+            <div class="col-4"></div>
+            <div class="col-8"><%= form.submit "Search", class: 'btn btn-secondary btn-sm' %></div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <%# Thanh tab lọc trạng thái %>
+  <div class="card-footer">
+    <ul class="nav nav-tabs">
+      <li class="nav-item">
+        <%= link_to "Chờ duyệt (#{@status_counts['Chờ duyệt'] || 0})", orders_path(search: {state: 'CHO_DUYET'}), class: "nav-link #{@search.state == 'CHO_DUYET' ? 'active' : ''}" %>
+      </li>
+      <li class="nav-item">
+        <%= link_to "Cần xử lý (#{@status_counts['Cần xử lý'] || 0})", orders_path(search: {state: 'MOI_TAO'}), class: "nav-link #{@search.state == 'MOI_TAO' ? 'active' : ''}" %>
+      </li>
+      <li class="nav-item">
+        <%= link_to "Epacket (#{@status_counts['Epacket'] || 0})", orders_path(search: {state: 'THUNG_TO'} ), class: "nav-link #{@search.state == 'THUNG_TO' ? 'active' : ''}" %>
+      </li>
+      <li class="nav-item">
+        <%= link_to "SGLink (#{@status_counts['SGLink'] || 0})", orders_path(search: {state: 'BUU_DIEN'} ), class: "nav-link #{@search.state == 'BUU_DIEN' ? 'active' : ''}" %>
+      
+      </li>
+       <li class="nav-item">
+        <%= link_to "Đang xử lý (#{@status_counts['Đang xử lý'] || 0})", orders_path(search: {state: 'DANG_XU_LY'}), class: "nav-link #{@search.state  == 'DANG_XU_LY' ? 'active' : ''}" %>
+      </li>
+         <li class="nav-item">
+        <%= link_to "Đã xử lý (#{@status_counts['Đã xử lý'] || 0})",  orders_path(search: {state: 'DA_XU_LY'}), class: "nav-link #{@search.state == 'DA_XU_LY' ? 'active' : ''}" %>
+      </li>
+         <li class="nav-item">
+        <%= link_to "Hủy (#{@status_counts['Hủy'] || 0})",  orders_path(search: {state: 'HUY'}), class: "nav-link #{@search.state ==  'HUY' ? 'active' : ''}" %>
+      </li>
+      
+      
+    </ul>
+
+
+    <ul class="nav nav-pills custom-filter-tabs">
+      <li class="nav-item">
+         <%= link_to "MOCKUP (#{@status_counts['MOCKUP'] || 0})",  orders_path(search: {state: 'MOCKUP'}), class: "nav-link #{@search.state == 'MOCKUP' ? 'active' : ''}" %>
+      </li>
+  
+    </ul>
+  </div>
+</div>

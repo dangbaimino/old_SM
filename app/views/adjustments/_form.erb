@@ -1,0 +1,57 @@
+<%# Vùng hiển thị lỗi (nếu có) %>
+<% if f.object.errors.any? %>
+  <div class="alert alert-danger">
+    <h5 class="alert-heading">Đã xảy ra lỗi:</h5>
+    <ul>
+      <% f.object.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<div class="border p-3 rounded">
+  <%# Hàng 1: Tên, State, Trạng thái Xử lý %>
+  <div class="row g-3 align-items-center mb-2">
+    <div class="col-lg-4 d-flex align-items-center">
+      <%= f.label :customer_name, "Tên", class: "col-4 text-end col-form-label fw-bold pe-1 me-1" %>
+      <div class="col-6">
+        <%= f.text_field :name, class: "form-control form-control-sm" %>
+      </div>
+    </div>
+    <div class="col-lg-4 d-flex align-items-center">
+      <%= f.label :state, "State", class: "col-4 text-end col-form-label fw-bold pe-1 me-1"  %>
+      <div class="col-6">
+        <%= f.select :state, Adjustment::STATUSES, {}, { class: 'form-select form-select-sm' } %>
+      </div>
+    </div>
+    <div class="col-lg-4 d-flex align-items-center">
+      <%= f.label :adj_type, "Loại", class: "col-4 text-end col-form-label fw-bold pe-1 me-1"  %>
+      <div class="col-6">
+        <%= f.select :adj_type, {"Thêm"   => :THEM,"Bớt"  => :BOT,"Chính xác"  => :CHINH_XAC}, {}, { class: 'form-select form-select-sm' } %>
+      </div>
+    </div>
+  </div>
+
+   
+<hr>
+<h4>Sản phẩm</h4>
+
+	<div data-controller="nested-form">
+	  <template data-nested-form-target="template">
+	    <%= f.fields_for :adjustment_lines, AdjustmentLine.new, child_index: 'NEW_RECORD' do |line_form| %>
+	      <%= render 'adjustment_line_fields', form: line_form %>
+	    <% end %>
+	  </template>
+
+	  <div data-nested-form-target="target">
+	    <%= f.fields_for :adjustment_lines do |line_form| %>
+	      <%= render 'adjustment_line_fields', form: line_form %>
+	    <% end %>
+	  </div>
+
+	  <button type="button" data-action="nested-form#add" class="btn btn-outline-success mt-3">
+	    + Thêm sản phẩm
+	  </button>
+	</div>
+</div>

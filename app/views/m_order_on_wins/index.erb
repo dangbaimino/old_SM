@@ -1,0 +1,13 @@
+
+<div class="list-actions my-3 ">
+	<%= render 'nav_item', search_state: params[:search_state], order_type: params[:order_type]  %>
+</div>
+
+<div class="order-list">
+	<%# search_params_for_link = params.fetch(:search, {}).permit! %>
+	<% @orders.each_with_index do |order, i| %>
+  	<%= render 'order_item', order: order, index: i, search_state: params[:search_state], order_type: params[:order_type]  %>
+	<% end %>
+ 
+</div>
+

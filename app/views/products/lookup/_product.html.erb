@@ -1,0 +1,26 @@
+<%= turbo_frame_tag frame_id do %>
+
+<% if product %>
+  <div class="product-lookup-result">
+    <div class="d-flex align-items-center">
+      <span class="text-success me-3">Sản phẩm hợp lệ: <strong><%= product.name %></strong></span>
+      <%= link_to "Xem ảnh", '#', class: 'small' %>
+      <span class="mx-1 small">|</span>
+      <%= link_to "remove", '#', class: 'small text-danger' %>
+    </div>
+    
+    <% if product.images.attached? %>
+      <%= image_tag product.images.first.variant(resize_to_limit: [250, 250]) %>
+    <% end %>
+    
+    <div class="mt-1 text-muted small">
+      Tồn kho: <%= product.quantity %> (Chưa nhập số lượng)
+    </div>
+  </div>
+<% else %>
+  <div class="text-danger mt-2">Không tìm thấy sản phẩm.</div>
+<% end %>
+
+
+  
+<% end %>

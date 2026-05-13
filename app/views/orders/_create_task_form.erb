@@ -1,0 +1,72 @@
+
+<div class="report_details" id="order_task_<%=order.id%>" style="display: none;">
+			<div class="head">
+				<div class="text-head">
+				<%= order.name%>
+				</div>
+				<%= link_to raw("<div class='close-head'><span style='color: red'>x</span></div>"),"#", :onClick =>("closeboxs(); return false;")%>
+			</div>
+			<%= form_tag create_task_order_path(order) do %>
+			<div class='report-row' style="background-color: Honeydew; padding: 8px 0">
+				<div style="width: 125px; float: left; padding-left: 10px;">Sản phẩm:</div>
+				<div style="width: 560px; float: left;">
+				<% order.order_lines.each do |ol| %>
+					<% product = ol.product%>
+					<%= product.code %> - <%= ol.quantity%>
+				<%end%>
+				</div>
+			</div>
+		
+	<div class='report-row' style="background-color: WhiteSmoke; padding: 8px 0">
+					<div style="width: 120px;float: left;padding-top: 3px; text-align: center; font-weight: bold;">
+						Code
+					</div>
+					
+					<div style="width: 60px;float: left; padding-top: 3px;text-align: center; font-weight: bold;" >
+						Quan
+					</div>
+					<div style="width: 280px;float: left; padding-top: 3px;text-align: center; font-weight: bold;">
+						Coment
+					</div>
+					<div style="width: 50px; float: left;">
+						
+						#
+					</div>
+			</div>
+<% order.order_lines.each do |ol| %>
+<% product = ol.product%>
+
+		<div class='report-row'>
+				<div class="attr-detail-full" style="border-bottom: 1px dotted #D8D8D8; padding: 2px 0;width: 695px;">
+					
+					<div style="width: 120px;float: left;padding-top: 3px;">
+						<%= text_field_tag "order_tasks_attributes[#{ol.id}][product_code]", product.code, :size => 10%>
+					</div>
+					
+					<div style="width: 60px;float: left; padding-top: 3px;" >
+						<%= text_field_tag "order_tasks_attributes[#{ol.id}][quantity]", ol.quantity, :size => 2%>
+					</div>
+					<div style="width: 280px;float: left; padding-top: 3px;">
+						<%= text_field_tag "order_tasks_attributes[#{ol.id}][detail]", nil, :size => 25%>
+					</div>
+					<div style="width: 50px; float: left;">
+						<%= hidden_field_tag "order_tasks_attributes[#{ol.id}][removed]", 0%>
+						<%= link_to "remove", '#', :class =>"remove_fields" %>
+					</div>
+					
+				 
+				</div>
+
+			</div>
+
+			<%end%>	
+		<div class='report-row'>
+				<%= link_to_add_lines "Thêm việc", "add_task" %>
+			</div>
+			<div class='report-row'>
+				<%= submit_tag "Save"%>
+			</div>
+			<%end%>
+		</div> 
+		
+

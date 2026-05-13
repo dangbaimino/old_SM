@@ -1,0 +1,47 @@
+ <% if adjustment.state == "CHO_DUYET" %>
+   <div class="order-item d-flex align-items-start py-2 border-bottom border-2 quick-order">
+    <%else%>
+   <div class="order-item d-flex align-items-start py-2 border-bottom border-2 ">
+    <%end%>
+
+
+    <div class="pt-2 col-md-0-5">
+        <%= link_to adjustment.id.to_s.rjust(4, "0"), edit_adjustment_path(adjustment)%>  
+    </div>
+	
+	<div class="text-start me-1 col-md-1-5 p-1">
+		<%= link_to adjustment.name, edit_adjustment_path(:id => adjustment.id)%>&nbsp;
+    </div>
+    <% if adjustment.adj_type == "THEM"%>
+		<div class="col-md-0-5 text-start " style="color: royalblue;">
+	<%elsif adjustment.adj_type == "BOT"%>
+		<div class="col-md-0-5 text-start " style="color: red;">
+	<%else%>
+			<div class="col-md-0-5 text-start ">	
+	<%end%>	
+		<%= adjustment.adj_type%>
+	</div>
+	<div class="col-md-1 text-start ">
+		<%= adjustment.state%>
+	</div>
+    <div class="col-md-0-5"> 
+		<%= adjustment.created_at.strftime("%d/%m")%>
+		<br>
+			<%if adjustment.state == "CHO_DUYET" %>
+	
+				<%= link_to "Cập nhật kho", update_quantity_adjustment_path(adjustment)%>
+	
+			<%end%>
+	</div>
+	 <div class="col-md-8  d-flex flex-wrap"> 
+
+	 		<% adjustment.adjustment_lines.each do |adl| %>
+			<div class="p-2 m-1">
+			
+			<span class="fw-bold"><%= adl.product.code unless adl.product.blank?%>:</span>
+      <span><%= adl.quantity %></span>
+    	</div>
+		<%end%>
+
+	 </div>
+</div>

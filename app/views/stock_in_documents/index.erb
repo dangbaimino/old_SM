@@ -1,0 +1,61 @@
+ <div class="last-row mt-3">
+    <%= link_to "Insert", new_stock_in_document_path, class: "btn btn-primary" %>
+  </div>
+<div class="custom-pagination-container">
+  <%= raw(my_paginate(@documents)) %>
+</div>
+
+ 
+<div class="order-list-container">
+  <h3>Danh sách phiếu nhập</h3>
+
+  <div class="list-grid-row list-grid-header">
+    <div class="col-w-1">STT</div>
+    <div class="col-w-5">Mã phiếu</div>
+    <div class="col-w-6">Nhà cung cấp</div>
+    <div class="col-w-6">Ngày tạo</div>
+    <div class="col text-center">Thao tác</div>
+  </div>
+  <% @documents.each_with_index do |d, i| %>
+      <div class="list-grid-row list-grid-item d-flex">
+        <div class="col-w-1"><%= @documents.offset_value + i + 1%>&nbsp;</div>
+        <div class="col-w-5"><%= d.reference_number %></div>
+        <div class="col-w-6"><%= d.source_type %></div>
+        <div class="col-w-6"><%= d.created_at.strftime("%d/%m/%Y") %></div>
+        <div class="col">
+          <div class="row pb-1">
+            <div class="col-w-3">
+              <%= link_to "Xem", stock_in_document_path(d), class: "btn btn-sm btn-outline-secondary me-1" %>
+            </div>
+            
+            <% unless d.approved? %>
+            <div class="col-w-3">
+                <%= link_to "Sửa", edit_stock_in_document_path(d),
+                              class: "btn btn-sm btn-outline-primary me-1" %>
+            </div>
+            <div class="col-w-3">                  
+                <%= link_to "Duyệt", approve_stock_in_document_path(d), class: "btn btn-sm btn-success" %>
+            </div>      
+            <% end %>
+          </div>    
+       
+          <div class="overflow-auto d-flex flex-wrap align-content-start gap-2">
+            <% d.stock_in_lines.each do |l| %>
+              <div class="px-2 py-1">
+                  <span class="fw-bold"><%=l.horn_product.code%></span>:  <span class="text-success fw-bold"><%= l.quantity%></span>
+              </div>
+
+            <%end%>
+          </div>     
+        </div>
+      </div>
+    <% end %>
+  
+</div>
+<div class="custom-pagination-container">
+  <%= raw(my_paginate(@documents)) %>
+</div>
+
+  <div class="last-row mt-3">
+    <%= link_to "Insert", new_stock_in_document_path, class: "btn btn-primary" %>
+  </div>

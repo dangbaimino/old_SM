@@ -1,0 +1,19 @@
+<%# Vòng lặp qua tất cả các flash message %>
+<% flash.each do |type, message| %>
+  <%# Dùng case để gán class Bootstrap phù hợp cho từng loại flash (success, danger, info) %>
+  <%
+    alert_class = case type.to_sym
+                  when :notice, :success
+                    "alert-success"
+                  when :alert, :error
+                    "alert-danger"
+                  else
+                    "alert-info"
+                  end
+  %>
+
+  <div class="alert <%= alert_class %> alert-dismissible fade show" role="alert">
+    <%= message %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% end %>

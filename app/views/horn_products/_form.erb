@@ -1,0 +1,66 @@
+<%# Sử dụng hệ thống lưới lồng nhau của Bootstrap để kiểm soát layout chính xác %>
+
+<%# Hàng 1: Mã sản phẩm %>
+<div class="row mb-2 align-items-center">
+  <%= f.label :code, "Mã sản phẩm", class: "col-md-1-5 col-form-label text-md-end fw-bold" %>
+  <div class="col-md-2">
+    <%= f.text_field :code, class: "form-control" %>
+  </div>
+</div>
+
+<%# Hàng 2: Tên sản phẩm & Màu sắc %>
+<div class="row mb-2">
+
+      <%= f.label :name, "Title", class: "col-md-1-5 col-form-label text-md-end fw-bold" %>
+      <div class="col-md-8">
+        <%= f.text_field :name, class: "form-control" %>
+      </div>
+ </div>
+
+<div class="row mb-2">
+  <%= f.label :name, "Mã gốc", class: "col-md-1-5 col-form-label text-md-end fw-bold" %>
+  <div class="col-md-1-5">
+    <%= f.text_field :base_code, class: "form-control" %>
+  </div>
+  <%= f.label :name, "Mã con", class: "col-md-1 col-form-label text-md-end fw-bold" %>
+  <div class="col-md-1-5">
+    <%= f.text_field :sub_code, class: "form-control" %>
+  </div>
+  <%= f.label :position, "Vị trí", class: "col-md-1 col-form-label text-md-end fw-bold" %>
+  <div class="col-md-1-5">
+    <%= f.text_field :position, class: "form-control" %>
+  </div>
+</div>
+<div class="row mb-2">
+ <%= f.label :name, "Giá gốc", class: "col-md-1 col-form-label text-md-end fw-bold" %>
+  <div class="col-md-1-5">
+    <%= f.text_field :base_price, class: "form-control" %>
+  </div>
+  <%= f.label :name, "product_size", class: "col-md-1 col-form-label text-md-end fw-bold" %>
+  <div class="col-md-1-5">
+    <%= f.text_field :product_size, class: "form-control" %>
+  </div>
+  <%= f.label :name, "Trạng thái", class: "col-md-1 col-form-label text-md-end fw-bold" %>
+  <div class="col-md-1-5">
+    <%= f.check_box :status, class: "form-check-input" %>
+  </div>
+  <%= f.label :name, "Quantity", class: "col-md-1-5 col-form-label text-md-end fw-bold" %>
+  <div class="col-md-1-5">
+    <%= f.text_field :quantity, class: "form-control" %>
+  </div>
+</div>
+
+
+<%# Hàng 6: Mô tả %>
+<div class="row mb-3">
+  <%= f.label :description, "Mô tả", class: "col-md-1-5 col-form-label text-md-end fw-bold" %>
+  <div class="col-md-10">
+    <%= f.text_area :description, rows: 8, class: "form-control tinymce" %>
+  </div>
+</div>
+
+
+
+
+
+

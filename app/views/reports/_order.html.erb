@@ -1,0 +1,67 @@
+<div class="order-item d-flex align-items-start py-2 border-bottom border-2">
+
+  <div class="col-md-5 d-flex">
+   <div class="pt-1" style="width: 12%;">
+   <%= index %>
+    <%#= order_iteration.index + 1 %>
+  </div>
+  <div style="width: 16%;" class="text-center">
+    <div>
+      <%= link_to order.id.to_s.rjust(4, "0"), edit_order_path(order)%>  
+    </div>
+    <div> 
+        <span style="color: green; font-weight: bold;"><%= order.sell_price.to_i%> </span>
+        <i>(<span style="color: red; font-weight: bold;"><%= order.base_price.to_i%> </span>)</i>
+    </div> 
+   <div style="font-size: 11px;">  
+        <%= order.s_ordered_at%>
+    </div>
+    <div style="font-size: 12px;" class="mt-1"> 
+       <i>Source: </i><%= order.source%>
+    </div>
+    
+  </div>
+  <div style="width: 26%;" class="text-end me-1">
+    <div class=" fw-bold">   
+      <%= link_to order.name, edit_order_path(:id => order.id)%>&nbsp;
+      <% if order.order_count > 1 %>
+        <span style=" font-weight: bold; color: #0000CD; font-size: 16px;">
+          (<%= link_to order.order_count, orders_path(:phone => order.phone, search: {state: "ALL"})%>)</span>
+      <%end%>
+    </div>
+    <div>
+      <%= order.state%>
+    </div> 
+    <div class="text-start">
+      SDT: <%= order.phone%>
+    </div> 
+  </div>
+  <div style="width: 40%;" class="text-center">
+    <% order.order_lines.each do |ol| %>
+      <div class="fw-bold text-end py-1">
+          <%= link_to ol.product.code, products_path(:code => ol.product.code), :target => "_blank"%> : <%=ol.quantity%>
+      </div>  
+      <div>
+        <%= image_tag(ol.order_line_image, class: "img-fluid d-inline-block")%>
+      </div>
+    <%end%>
+
+  </div>
+</div>
+<div class="col-md-7">
+    <div class="d-flex">
+      <div style="width: 45%;" class="text-start">
+        <%= raw(order.address)%>
+       </div>
+      <div style="width: 45%;" class="text-start">
+        <%= raw(order.comment)%>
+      </div>
+    
+        
+        <%# if order.source == "ETSY" && order.epack_order.blank?%>
+       
+      </div>
+    </div>
+ 
+ 
+</div>

@@ -1,0 +1,9 @@
+<%= turbo_frame_tag comment, class: "d-block mb-2" do %>
+  <strong><%= comment.poster.login %>:</strong>
+  <span><%= comment.name %></span>
+  <% if comment.image.attached? %>
+    <div class="mt-1">
+      <%= image_tag comment.image.variant(resize_to_limit: [150, 150]), class: "img-fluid rounded" %>
+    </div>
+  <% end %>
+<% end %>

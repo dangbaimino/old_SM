@@ -1,0 +1,118 @@
+<h1>Báo cáo chi tiết cho source: <span class="text-primary"><%= source %> - <i>(<%= center_date.strftime('%m/%Y') %>)</i></span></h1>
+<%= link_to "< Trở về báo cáo tổng quan", report_path, class: "btn btn-link mb-4" %>
+
+<%# Phần 1: Overview 6 tháng %>
+<h5>Tổng quan 6 tháng</h5>
+<table class="table table-sm table-bordered">
+  <thead class="table-light">
+    <tr>
+      <% data[:overview].each_key do |month_year| %>
+        <th class="text-center">
+   
+          <%= link_to month_year, report_path(source: source, month: (Date.strptime(month_year, "%m/%Y").strftime("%Y-%m"))) %>
+            
+
+          </th>
+      <% end %>
+    </tr>
+  </thead>
+ <tbody>
+  <tr>
+    <% data[:overview].each do |month_year, month_data| %>
+      <%
+        # Kiểm tra nếu tháng này là tháng hiện tại
+        is_current_month = (month_year == center_date.strftime('%m/%Y'))
+      %>
+      
+      <%# Thêm class 'table-primary' của Bootstrap nếu là tháng hiện tại %>
+      <td class="text-center <%= 'table-primary' if is_current_month %>">
+        <div><%= month_data[:count] %> đơn</div>
+        <div class="fw-bold"><%= format_vnd(month_data[:revenue]) %></div>
+        <div style="color:#004FB5;"><i>(<%= format_vnd(month_data[:base_price]) %>)</i></div>
+      </td>
+    <% end %>
+  </tr>
+</tbody>
+</table>
+
+<hr class="my-4">
+<div class="row g-3">
+  <div class="col-md-6">
+    <h5>Thống kê theo mã sản phẩm đặc biệt</h5>
+    <table class="table">
+      <thead>
+        <tr>
+          <th width="15%"> STT </th>
+          <th width="15%">Mẫu mã</th>
+          <th width="15%">Số lượng bán</th>
+          <th>Doanh Thu </th>
+        </tr>
+      </thead>
+      <tbody>
+        <% data[:special_codes_summary].each_with_index do |(code_prefix, h_data), index| %>
+          <tr>
+            <td><%= index + 1 %></td> 
+            <td class= "fw-bold"><%= code_prefix %></td>
+            <td><%= h_data[:quantity] %></td>
+            <td><%= format_vnd(h_data[:revenue]) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+  </div>
+<div class="col-md-6">
+<%# Phần 2: Thống kê sản phẩm %>
+<h5>Thống kê sản phẩm cho <%= center_date.strftime('Tháng %-m, %Y') %></h5>
+  <table class="table">
+      <thead>
+        <tr>
+         <th width="15%"> STT </th>
+          <th width="15%">Mẫu mã</th>
+          <th width="15%">Số lượng bán</th>
+          <th>Doanh Thu </th>
+          <th>Chi phí </th>
+        </tr>
+      </thead>
+      <tbody>
+        <% data[:group_patterns].each_with_index do |(name, h_data), index| %>
+          <tr>
+            <td><%= index + 1 %></td> <%# THÊM MỚI %>
+            <% pattern = GroupPattern.find(name) %>
+            <td class= "fw-bold"><%= pattern.code%> </td>
+            <td><%= h_data[:quantity] %></td>
+            <td><%= format_vnd(h_data[:revenue]) %></td> 
+            <td><%= pattern.base_price.blank? ? "Chưa có giá" : format_vnd(pattern.base_price * h_data[:quantity])%></td> 
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>  
+<hr class="my-4">
+
+<%# Phần 3: Danh sách đơn hàng %>
+
+<h5>Danh sách đơn hàng cho <%= center_date.strftime('Tháng %-m, %Y') %></h5>
+<div class="custom-pagination-container">
+  <%= raw(my_paginate(data[:orders])) %>
+</div>
+  <div class="product-list-header d-flex align-items-center fw-bold border-bottom pb-2">
+    <div style="width: 5%;">
+      <%#= check_box_tag "parent", nil, false, data: { checkbox_select_all_target: "parent", action: "checkbox-select-all#checkAll" } %> STT
+    </div>
+    <div style="width: 8%;" class="text-center">Mã</div>
+    <div style="width:13%;"class="text-center">Tên</div>
+    <div style="width: 20%;" class="text-center">Sản phẩm</div>
+    <div style="width: 25%;" class="text-center">Địa chỉ</div>
+    <div style="width: 25%;" class="text-center">Ghi chú</div>
+    <div style="width: 7%;">#</div>
+  
+  </div>
+  <div id="orders">
+     <% data[:orders].each_with_index do |order, i| %>
+  
+      <%= render 'order', order: order, index: data[:orders].offset_value + i + 1 %>
+<% end %>
+
+</div>

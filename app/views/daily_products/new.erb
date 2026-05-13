@@ -1,0 +1,21 @@
+
+
+<h1>Tạo đơn hàng mới</h1>
+<%= form_with model: @daily_product, local: true, multipart: true do |f| %>
+  <div class="mb-2">
+    <%= f.submit "Save", class: "btn btn-primary" %>
+    <%= link_to "Hủy", daily_products_path, class: "btn btn-light" %>
+  </div>
+  <div class="mb-2">
+    <div> Import Excel (product_code, quantity) </div>
+    <div>
+      <%= file_field_tag :file %>
+    </div>
+   </div> 
+  <%= render 'form', f: f %>
+
+  <div class="mt-2">
+    <%= f.submit "Save", class: "btn btn-primary" %>
+    <%= link_to "Hủy", daily_products_path, class: "btn btn-light" %>
+  </div>
+<% end %>

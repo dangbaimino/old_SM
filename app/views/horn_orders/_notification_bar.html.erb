@@ -1,0 +1,25 @@
+
+<div class="index-notification-bar alert alert-info d-flex justify-content-between align-items-center">
+  <span>Danh sách đơn hàng!</span>
+  
+</div>
+<%# Lặp qua tất cả các loại flash message (notice, alert, error, v.v.) %>
+<% flash.each do |type, message| %>
+  <%# Chuyển đổi loại flash sang class alert của Bootstrap %>
+  <%
+    alert_class = case type.to_sym
+                  when :notice, :success
+                    "alert-success"
+                  when :alert, :error
+                    "alert-danger"
+                  else
+                    "alert-info"
+                  end
+  %>
+
+  <%# Thêm các class của Bootstrap để có giao diện đẹp và nút đóng %>
+  <div class="alert <%= alert_class %> alert-dismissible fade show" role="alert">
+    <%= message %>
+   
+  </div>
+<% end %>

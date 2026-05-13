@@ -1,0 +1,26 @@
+<div class="post-container" id="<%= dom_id(post) %>">
+  <div class="post-header mb-2">
+    <span class="post-author"><%#= post.user.login %></span>
+    <span class="post-timestamp ms-2"><%= time_ago_in_words(post.created_at) %> ago</span>
+  </div>
+
+  <div class="post-body">
+    <p><%= post.name %></p>
+    <% if post.images.attached? %>
+      <div class="post-images d-flex flex-wrap">
+        <% post.images.each do |image| %>
+          <%= image_tag image.variant(resize_to_limit: [400, 400]), class: "img-fluid rounded m-1" %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="comment-section">
+    <%= turbo_frame_tag dom_id(post, "comments") do %>
+      <%= render post.comments.order(created_at: :asc) %>
+    <% end %>
+    <div id="<%= dom_id(post, 'new_comment') %>">
+      <%= render 'comments/form', post: post, comment: Comment.new %>
+    </div>
+  </div>
+</div>

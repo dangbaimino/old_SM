@@ -1,0 +1,52 @@
+<% if Order::QUICKORDERS.include? order.source %>
+<div class="order-card" id="<%= index + 1 %>">
+
+<%else%>
+
+<div class="order-body" id="<%= index + 1 %>">
+<%end%>
+  <div class="order-header row">
+    <div class="col-md-0-5">
+        <%=  index + 1 %>.
+      </div>
+    <div class="col-md-3 text-center fs-4 <br>">
+      <%= order.id%> - <span style='font-size: 20px'>
+      <i>(<%= order.created_at.strftime("%Hh%M\' - %d/%m")%>)</i></span>
+    </div>
+    <div class="col-md-3 text-center fs-1" style="color: <%= order.process_state == 'MOI_TAO' ? 'red' : 'blue'%>">
+      <%= Order::PROCESS_STATES[order.process_state] %>
+    </div>
+    <% if order.process_state != nil && (order.process_state == "MOI_TAO" || order.process_state == "DANG_CHUAN_BI" || order.process_state == "DANG_LAM"  ) %>
+    <div class="col-md-5 text-center fs-1">
+        <%= link_to "NEXT" , next_process_state_m_order_on_win_path(:id => order.id, :search_state => search_state, :order_type => order_type, :div_id => (index + 1)) %>
+    </div>
+      <%end%>
+   
+  </div>
+
+  <div class="order-info">
+    <div class="row order-comment">
+      
+      <div class="col-md-11 text-start">
+        <%= order.comment%>
+      </div>
+    </div>
+    <div class="row">
+        
+        <% order.order_lines.each do |ol| %>
+        
+         <div class="col-md-4">
+          <div class="order-line-item-preview">
+            <%= image_tag(ol.order_line_image, class: "img-fluid")%>
+          
+           <div class="fw-bold text-center py-1">
+              <%= link_to ol.product.code, products_path(:code => ol.product.code), :target => "_blank"%> : <%=ol.quantity%>
+          </div> 
+          </div> 
+          </div>
+      <%end%>
+      
+    </div>
+ 
+  </div>
+</div>

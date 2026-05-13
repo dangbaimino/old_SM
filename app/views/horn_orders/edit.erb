@@ -1,0 +1,13 @@
+
+<h1>Sửa đơn hàng </h1>
+<%= form_with(model: @horn_order) do |f| %>
+  <div class="mb-2">
+    <%= f.submit "Save", class: "btn btn-primary" %>
+    <%= link_to "Hủy", horn_orders_path, class: "btn btn-light" %>
+  </div>
+ <%= render 'form', f: f %>
+   <div class="mt-2">
+    <%= f.submit "Save", class: "btn btn-primary" %>
+    <%= link_to "Hủy", horn_orders_path, class: "btn btn-light" %>
+  </div>
+<% end %>

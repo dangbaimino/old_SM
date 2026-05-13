@@ -1,0 +1,30 @@
+<h1>Quản lý người dùng</h1>
+
+<div class="text-end mb-3">
+  <%= link_to "Thêm người dùng mới", new_user_path, class: "btn btn-primary" %>
+</div>
+
+<div class="user-list-container">
+  <%# Hàng tiêu đề %>
+  <div class="list-header d-flex fw-bold border-bottom pb-2">
+    <div class="col-3">Login</div>
+    <div class="col-4">Email</div>
+    <div class="col-3">Role</div>
+    <div class="col-2 text-end">Hành động</div>
+  </div>
+
+  <%# Danh sách user %>
+  <div id="users">
+    <% @users.each do |user| %>
+      <div class="list-item d-flex align-items-center border-bottom py-2">
+        <div class="col-3"><%= user.login %></div>
+        <div class="col-4 text-truncate"><%= user.email %></div>
+        <div class="col-3"><%= user.role %></div>
+        <div class="col-2 d-flex justify-content-end gap-2">
+          <%= link_to "Sửa", edit_user_path(user), class: "btn btn-sm btn-secondary" %>
+          <%= button_to "Xóa", user_path(user), method: :delete, data: { turbo_confirm: 'Bạn chắc chắn?' }, class: "btn btn-sm btn-danger" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,116 @@
+<% if !flash[:notice].blank? %>
+	<div class="notice">
+		<%= flash[:notice]%> 
+	</div>
+<%end%>
+
+<div class="card-footer">
+	<ul class="nav nav-tabs">
+	  <li class="nav-item">
+	    <%= link_to "Chờ duyệt US (#{@status_counts['Chờ duyệt US'] || 0})", epack_orders_path(search: {state: 'CHO_DUYET'}), class: "nav-link #{@search.state == 'CHO_DUYET' ? 'active' : ''}" %>
+	  </li>
+	  <li class="nav-item">
+	    <%= link_to "Chờ duyệt SG (#{@status_counts['Chờ duyệt SG'] || 0})", epack_orders_path(search: {state: 'CHO_DUYET1'}), class: "nav-link #{@search.state == 'CHO_DUYET1' ? 'active' : ''}" %>
+	  </li>
+	  <li class="nav-item">
+	    <%= link_to "Cần xử lý (#{@status_counts['Cần xử lý'] || 0})", epack_orders_path(search: {state: 'MOI_TAO'} ), class: "nav-link #{@search.state == 'MOI_TAO' ? 'active' : ''}" %>
+	  </li>
+	  
+	   <li class="nav-item">
+	    <%= link_to "Đang xử lý (#{@status_counts['Đang xử lý'] || 0})", epack_orders_path(search: {state: 'DANG_XU_LY'}), class: "nav-link #{@search.state  == 'DANG_XU_LY' ? 'active' : ''}" %>
+	  </li>
+	     <li class="nav-item">
+	    <%= link_to "Đã xử lý (#{@status_counts['Đã xử lý'] || 0})",  epack_orders_path(search: {state: 'DA_XU_LY'}), class: "nav-link #{@search.state == 'DA_XU_LY' ? 'active' : ''}" %>
+	  </li>
+	</ul>
+</div>
+<% if @search.state == "CHO_DUYET" || @search.state == "CHO_DUYET1"%>
+<div class="mb-4">
+			
+			<h2>Import</h2>
+		
+		<%= form_tag import_epack_orders_path, multipart: true do %>
+		<div class=" d-flex">	
+			<div class="col-md-2">
+				<%= file_field_tag :file %>
+			</div>
+			<%= hidden_field_tag :state, @search.state %>
+			<% if @search.state == "CHO_DUYET" %>
+				<div class="col-md-3">
+					<%= submit_tag "Import ISO" %>
+				</div>
+			<%end%>
+			<% if @search.state == "CHO_DUYET1" %>
+				<div class="col-md-1">
+					<%= submit_tag "Import SG" %>
+				</div>
+				<div class="col-md-3">
+					<%= submit_tag "Import Price SG" %>
+				</div>
+			<%end%>	
+		</div>	
+		<% end %>
+</div>
+<% end %>
+<h1 class="widgettitle">Danh sách</h1>
+
+<div data-controller="checkbox-select-all">
+<%= form_tag epack_order_prints_path do %>
+	<%= hidden_field_tag "order_ids", "", data: { checkbox_select_all_target: "hiddenInput" } %>
+	<div class="d-flex">
+		<% if @search.state == "DA_XU_LY" || @search.state == "MOI_TAO" || @search.state == "DANG_XU_LY" %>
+		<div class="col-md-1">
+			<%= submit_tag "Previous", :class => "commit1" %>
+		</div>
+		<%end%>
+		<% if @search.state == "CHO_DUYET" || @search.state == "MOI_TAO" || @search.state == "DANG_XU_LY" || @search.state == "CHO_DUYET1" %>
+		<div class="col-md-1">
+			<%= submit_tag "Next", :class => "commit2" %>
+		</div>
+		<%end%>	
+		<% if @search.state == "CHO_DUYET" %>
+		<div class="col-md-1">
+				<%= submit_tag "TRACKING", :class => "commit2" %>
+		</div>
+		<%end%>
+		<% if @search.state == "CHO_DUYET1" %>
+		<div class="col-md-1">
+				<%= submit_tag "TRACKING1", :class => "commit2" %>
+		</div>
+		<%end%>
+
+		<% if @search.state == "CHO_DUYET" || "CHO_DUYET1"%>
+		<div class="col-md-1">
+				<%= submit_tag "SWITCH", :class => "commit2" %>
+		</div>
+		<%end%>
+		
+	</div>  
+<% end %>
+
+
+
+	
+	<div class="top-row">
+		 
+
+		<%= link_to "All", "#", data: { action: "click->checkbox-select-all#checkAll" } %>
+		<%= link_to "Remove all", "#", data: { action: "click->checkbox-select-all#uncheckAll" } %>
+	</div>
+	
+	<div class="top-line ">
+		<div class="col-md-0-5"> STT</div>
+		<div class="col-md-1"> Mã</div>
+		<div class="col-md-1-5"> Tên</div>
+		<div class="col-md-2"> San pham</div>
+		<div class="col-md-3">Dia chi</div>
+		<div class="col-md-3">Ghi chu </div>
+		
+	</div>
+	<div id="orders" class="fs-6">
+		<%= render partial: 'order', collection: @epack_orders, as: :order %>
+	</div>
+
+
+
+</div>	

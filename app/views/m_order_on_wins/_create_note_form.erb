@@ -1,0 +1,24 @@
+
+<div class="report_details" id="order_note_<%=order.id%>" style="display: none;">
+	<div class="head">
+		<div class="text-head">
+		Đơn: <%= order.id%>
+		</div>
+		<%= link_to raw("<div class='close-head'><span style='color: red'>x</span></div>"),"#", :onClick =>("closeboxs(); return false;")%>
+	</div>
+	<div class='report-row' style="font-size: 20px; font-weight: normal;">
+		<b> Ghi Chú: </b> 
+		<%= raw(order.note)%>
+	</div>	
+<%= form_tag create_note_m_order_on_win_path(order) do %>
+	<div class='report-row' style="background-color: Honeydew; padding: 8px 0">
+		<%= text_area_tag "note", "", :cols => 90, :rows => 4%>
+	</div>
+	<div class='report-row'>
+		<%= hidden_field_tag "search_state", params[:search_state]%>
+		<%= submit_tag "Save"%>
+	</div>
+<%end%>
+</div> 
+		
+

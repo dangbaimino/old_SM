@@ -1,0 +1,42 @@
+<h1>Danh sách hàng cần làm</h1>
+<% @orders.each_with_index do |order,i| %>
+  <% if Order::QUICKORDERS.include? order.source %>
+<div class="order-item d-flex align-items-start py-2 border-bottom border-2" style="background-color: #FFE4C4;">
+  <%else%>
+<div class="order-item d-flex align-items-start py-2 border-bottom border-2 ">
+  <%end%>
+  <div class="pt-2 col-md-1-5 d-flex flex-wrap">
+    <div class=" fw-bold">
+      <%= i + 1%>. <b><%= order.id%></b>
+    </div>
+    <div class="ps-1">  
+         <i>(<%= order.created_at.strftime("%d/%m")%>)</i>
+    </div>
+  </div>
+  <div class="col-md-10">
+    <div class="d-flex flex-wrap">
+  <% order.order_lines.each do |ol| %>
+      
+        <% v_product = ol.product %>
+        
+        <div class="fw-bold small mb-1 col-md-2-5">
+          <% if !v_product.quantity.blank? && v_product.quantity > 0 %>
+          
+              <i title="Hàng tồn hiện có" style=" color:red;">(<%= v_product.quantity%>)</i>
+          
+        <%end%>
+
+          <%= v_product.code %> : <%= ol.quantity %>
+        </div>
+     
+    <% end %>
+    </div>
+    <% unless order.comment.blank? %>
+    <div class="d-flex flex-wrap p-1 m-1 " style=" background-color:#D5DBE6;">
+        <%= raw(order.comment)%>
+     </div> 
+     <%end%>
+  </div>
+  
+</div>
+<%end%>

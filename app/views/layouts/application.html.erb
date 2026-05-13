@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+   
+    <title>Hệ thống SM</title>
+    
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  
+  <body class="page-background" style="background-image: url(<%= asset_path 'bg.png' %>);" data-turbo="false">
+   <main class="main-content">
+    <% unless current_user.blank? %>
+       <%= render 'layouts/topmenu' %>
+      <%= render 'layouts/flash_messages' %>
+    <%end%>  
+      <div id="inner">
+      <%= yield %>
+    </div>
+<div class="scroll-buttons-container d-none" data-controller="scroll-to">
+  <button class="btn btn-dark mb-2" data-action="click->scroll-to#top" title="Lên đầu trang">↑</button>
+  <button class="btn btn-dark" data-action="click->scroll-to#bottom" title="Xuống cuối trang">↓</button>
+</div>
+    </main>
+
+    
+  </body>
+</html>

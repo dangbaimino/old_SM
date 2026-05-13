@@ -1,0 +1,105 @@
+<nav class="navbar navbar-expand navbar-dark bg-dark border-bottom sticky-top">
+  <div class="container-fluid">
+   
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <%= link_to "Home", root_path, class: "nav-link" %>
+        </li>
+     
+<% if current_user.role == "admin" %>
+      <li class="nav-item  dropdown">
+          <%= link_to "Sản Xuất", m_order_on_wins_path, class: "nav-link"  %>
+          <ul class="dropdown-menu" aria-labelledby="productsDropdown">
+            <li>
+              <%= link_to "Hàng SX", daily_products_path , class: "dropdown-item" %> 
+            </li>
+           </ul> 
+         </li> 
+
+        <li class="nav-item dropdown">
+          <%= link_to "Đơn hàng", orders_path, class: "nav-link dropdown-toggle"  %>
+           <ul class="dropdown-menu" aria-labelledby="productsDropdown">
+            <li><%= link_to "Vận đơn", packings_path, class: "dropdown-item" %></li>
+           
+          
+          </ul>
+        </li>
+        
+        <%# --- PHẦN SUBMENU XỔ XUỐNG --- %>
+        <li class="nav-item dropdown">
+          <%= link_to "Sản phẩm", products_path , class: "nav-link dropdown-toggle" %>
+          <ul class="dropdown-menu" aria-labelledby="productsDropdown">
+            <li><%= link_to "Cập nhật số lượng", adjustments_path, class: "dropdown-item" %></li>
+            <li><%= link_to "Hàng lô", needs_follow_products_path, class: "dropdown-item" %></li>
+            <li><%= link_to "Keywords", keyword_lists_path, class: "dropdown-item" %></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <%= link_to "Đơn Sừng", horn_orders_path , class: "nav-link dropdown-toggle" %>
+          <ul class="dropdown-menu" aria-labelledby="productsDropdown">
+            <li><%= link_to "Sản phẩm sừng", horn_products_path, class: "dropdown-item" %></li>
+            <li><%= link_to "Nhập kho", stock_in_documents_path, class: "dropdown-item" %></li>
+            <li><%= link_to "Xuất kho", stock_out_documents_path, class: "dropdown-item" %></li>
+          
+          </ul>
+        </li>
+        <%# --- KẾT THÚC SUBMENU --- %>
+        <li class="nav-item dropdown">
+          <%= link_to "Hệ thống", "#" , class: "nav-link dropdown-toggle" %>
+          <ul class="dropdown-menu" aria-labelledby="productsDropdown">
+            <li>
+              <%= link_to "Mẫu", group_patterns_path , class: "dropdown-item" %> 
+            </li>
+            <li>
+              <%= link_to "Epack", epack_orders_path , class: "dropdown-item" %> 
+            </li>
+             <li class="nav-item">
+              <%#= link_to "Reports", report_path(range: "this_year"), class: "dropdown-item" %>
+            </li>
+              <li class="nav-item">
+              <%#= link_to "report Overviews", report_overviews_path, class: "dropdown-item" %>
+            </li>
+            
+             <li class="nav-item">
+              <%= link_to "User", users_path, class: "dropdown-item" %>
+            </li>
+          </ul>
+        </li>
+      <%elsif current_user.role == "quanlyxuong" %>
+       <li class="nav-item">
+          <%= link_to "Sản Xuất", m_order_on_wins_path, class: "nav-link "  %>
+         </li> 
+<%elsif current_user.role == "quanlydon" %>
+ <li class="nav-item">
+          <%= link_to "Đơn hàng", orders_path, class: "nav-link"  %>
+         </li> 
+        <li class="nav-item">
+          <%= link_to "Sản phẩm", products_path , class: "nav-link" %>
+         </li> 
+
+      <%elsif current_user.role == "hangsung"%>
+          <li class="nav-item">
+          <%= link_to "Đơn Sừng", horn_orders_path, class: "nav-link" %>
+         </li> 
+        <li class="nav-item">
+          <%= link_to "Sừng", horn_products_path, class: "nav-link" %>
+         </li> 
+      <%end%> 
+       
+      </ul>
+      <div class="d-flex">
+        <% if current_user %>
+          <span class="navbar-text me-3">
+            Xin chào, <strong><%= current_user.login %></strong>
+          </span>
+          <%= button_to "Thoát", logout_path, method: :delete, class: "btn btn-outline-secondary btn-sm", form: { data: { turbo: false } } %>
+         
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>

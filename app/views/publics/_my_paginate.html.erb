@@ -1,0 +1,24 @@
+<%# app/views/shared/_my_paginate.html.erb %>
+<%# Chỉ hiển thị cụm phân trang nếu collection có phần tử %>
+<% if collection.total_count > 0 %>
+  <div class="d-flex justify-content-between align-items-center my-3">
+
+    <%# --- PHẦN TÓM TẮT ĐƯỢC "FIX CỨNG" --- %>
+    <div class="paginate-summary text-muted small">
+      <%
+        first_item = collection.offset_value + 1
+        last_item = collection.offset_value + collection.length
+        total_items = collection.total_count
+      %>
+      Hiển thị <%= first_item %> - <%= last_item %> trên tổng số <%= total_items %> kết quả
+    </div>
+
+    <%# --- PHẦN LINK PHÂN TRANG --- %>
+    <div class="paginate">
+      <%# Các nút bấm "Next", "Previous"... ở đây VẪN SẼ LÀ TIẾNG ANH %>
+     
+      <%= paginate collection, theme: 'bootstrap-5' %>
+    </div>
+
+  </div>
+<% end %>

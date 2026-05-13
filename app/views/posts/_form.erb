@@ -1,0 +1,17 @@
+<div class="new-post-form-container">
+  <%= form_with(model: post) do |form| %>
+    <div class="mb-3">
+      <%= form.text_area :body, class: "form-control", rows: 3, placeholder: "Bạn đang nghĩ gì?" %>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <%= form.label :images, "Thêm ảnh", class: "form-label visually-hidden" %>
+        <%= form.file_field :images, multiple: true, class: "form-control" %>
+      </div>
+      <div class="text-end">
+        <%= form.submit "Đăng bài", class: "btn btn-primary" %>
+      </div>
+    </div>
+  <% end %>
+</div>

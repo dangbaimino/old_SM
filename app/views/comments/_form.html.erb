@@ -1,0 +1,7 @@
+<%= form_with(model: [post, comment]) do |form| %>
+  <div class="input-group mt-3">
+    <%= form.text_field :body, class: "form-control form-control-sm", placeholder: "Viết bình luận...", autocomplete: "off" %>
+    <%= form.file_field :image, class: "form-control form-control-sm" %>
+    <%= form.submit "Gửi", class: "btn btn-secondary btn-sm" %>
+  </div>
+<% end %>

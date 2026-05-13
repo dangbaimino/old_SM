@@ -1,0 +1,82 @@
+<div class="search-panel card">
+  <div class="card-header d-flex align-items-center">
+    <i class="bi bi-search me-2"></i> <%# Dùng Bootstrap Icon %>
+    <h5 class="mb-0">SEARCH ORDERS</h5>
+  </div>
+  <div class="card-body bg-light">
+    <%= form_with(scope: :search, url: horn_orders_path, method: :get) do |form| %>
+      <div class="row g-3">
+        <%# Cột bên trái %>
+        <div class="col-md-4">
+          <div class="row">
+            <div class="col-4 col-md-2 text-end"><%= form.label :name, "Tên" %></div>
+            <div class="col-8">
+              <%= form.text_field :name, value: @search.name, class: "form-control form-control-sm" %>    
+            </div>
+          </div>
+         
+          <div class="row mt-2">
+            <div class="col-4 col-md-2 text-end"><%= form.label :tracking, "Tracking" %></div>
+            <div class="col-8">
+              <%= form.text_field :tracking, value: @search.tracking, class: "form-control form-control-sm" %>    
+            </div>
+          </div>
+          <div class="row mt-2">
+            <div class="col-4 col-md-2 text-end"><%= form.label :id, "Id" %></div>
+            <div class="col-8">
+              <%= form.text_field :id, value: @search.id, class: "form-control form-control-sm" %>    
+            </div>
+          </div>
+        </div>
+
+        <%# Cột bên phải %>
+        <div class="col-md-6">
+          <div class="row">
+            <div class="col-4 col-md-2 text-end"><%= form.label :state, "Trạng thái" %></div>
+            <div class="col-8">
+                <%= form.select :state, 
+                      HornOrder::STATUSES, 
+                      { selected: @search.state, include_blank: 'Tất cả' }, 
+                      { class: 'form-select form-select-sm' } %>
+            </div>
+          </div>
+          <div class="row mt-2">
+            <div class="col-4 col-md-2 text-end"><%= form.label :date_range, "Ngày tạo" %></div>
+            <div class="col-8">
+                <%= form.select :date_range, 
+                      HornOrder::DATE_RANGES.keys, 
+                      { selected: @search.date_range, include_blank: 'Tất cả' }, 
+                      { class: 'form-select form-select-sm' } %>
+            </div>
+            
+          </div>
+         
+          <div class="row mt-2">
+            <div class="col-4"></div>
+            <div class="col-8"><%= form.submit "Search", class: 'btn btn-secondary btn-sm' %></div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+ 
+</div>
+
+<div class="card-footer">
+    <ul class="nav nav-tabs">
+     
+      <li class="nav-item">
+        <%= link_to "Cần xử lý (#{@status_counts['Cần xử lý'] || 0})", horn_orders_path(search: {state: 'MOI_TAO'}), class: "nav-link #{@search.state == 'MOI_TAO' ? 'active' : ''}" %>
+      </li>
+     <li class="nav-item">
+        <%= link_to "Đang xử lý (#{@status_counts['Đang xử lý'] || 0})", horn_orders_path(search: {state: 'DANG_XU_LY'}), class: "nav-link #{@search.state  == 'DANG_XU_LY' ? 'active' : ''}" %>
+      </li>
+         <li class="nav-item">
+        <%= link_to "Đã xử lý (#{@status_counts['Đã xử lý'] || 0})",  horn_orders_path(search: {state: 'DA_XU_LY'}), class: "nav-link #{@search.state == 'DA_XU_LY' ? 'active' : ''}" %>
+      </li>
+      
+      
+    </ul>
+  </div>
+  

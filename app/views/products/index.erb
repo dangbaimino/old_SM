@@ -1,0 +1,51 @@
+<%# 1. Phần thông báo %>
+<%= render 'products/notification_bar' %>
+
+<%# 2. Form tìm kiếm %>
+<%= render 'products/search_form' %>
+
+<%# 3. Danh sách sản phẩm %>
+<div class="custom-pagination-container">
+<%= raw(my_paginate(@products)) %>
+</div>
+  <div class="last-row mt-3">
+    <%= link_to "Insert", new_product_path, class: "btn btn-primary" %>
+  </div>
+
+<h3>Danh sách sản phẩm</h3>
+
+<%# Kết nối với Stimulus controller %>
+<div data-controller="checkbox-select-all">
+
+  <%# Thanh công cụ check/uncheck %>
+  <div class="top-row mb-3">
+    <a href="#" data-action="checkbox-select-all#checkAll">Check All</a> |
+    <a href="#" data-action="checkbox-select-all#uncheckAll">Uncheck All</a>
+  </div>
+
+  <%# Hàng tiêu đề (thay thế cho <thead>) %>
+  <div class="product-list-header d-flex align-items-center fw-bold border-bottom pb-2">
+    <div class="col-md-0-5">
+      <%= check_box_tag "parent", nil, false, data: { checkbox_select_all_target: "parent", action: "checkbox-select-all#checkAll" } %> STT
+    </div>
+    <div  class="text-center col-md-2">Mã</div>
+    <div  class="text-center col-md-3">Tình trạng hàng</div>
+    <div class="text-center col-md-4">Ảnh</div>
+    
+    <div >Nhật ký</div>
+  
+  </div>
+
+  <%# Vùng chứa danh sách các sản phẩm %>
+  <div id="products">
+    <%= render partial: 'product_item', collection: @products, as: :product %>
+  </div>
+</div>
+<div class="custom-pagination-container">
+  <%= raw(my_paginate(@products)) %>
+</div>
+
+  <div class="last-row mt-3">
+    <%= link_to "Insert", new_product_path, class: "btn btn-primary" %>
+  </div>
+

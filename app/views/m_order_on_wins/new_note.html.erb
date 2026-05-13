@@ -1,0 +1,14 @@
+<%# ID của frame này phải khớp với ID ở trang show %>
+<%= turbo_frame_tag dom_id(@order, "notes") do %>
+  <h5>Thêm ghi chú mới:</h5>
+  
+  <%= form_with(model: @order, url: create_note_m_order_on_win_path(@order), method: :post) do |form| %>
+    <%= form.text_area :note, rows: 4, class: "form-control mb-2" %>
+    
+    <div class="d-flex">
+      <%= form.submit "Lưu ghi chú", class: "btn btn-sm btn-primary" %>
+      <%# Link "Hủy" sẽ reload lại chính frame này về trạng thái ban đầu %>
+      <%= link_to "Hủy", order_path(@order), class: "btn btn-sm btn-light ms-2" %>
+    </div>
+  <% end %>
+<% end %>

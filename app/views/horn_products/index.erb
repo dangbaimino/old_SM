@@ -1,0 +1,86 @@
+<%# 1. Phần thông báo %>
+<%= render 'notification_bar' %>
+
+
+
+<div class="mb-4">
+      
+      <h2>Cập nhật kho</h2>
+    
+    <%= form_tag import_horn_products_path, multipart: true do %>
+    <div class=" d-flex"> 
+      <div class="col-md-2">
+        <%= file_field_tag :file %>
+      </div>
+      <%= hidden_field_tag :code, @search.code %>
+     <%= hidden_field_tag :base_code, @search.base_code %>
+        <div class="col-md-1">
+          <%= submit_tag "Import" %>
+        </div>
+    
+    </div>  
+    <% end %>
+</div>
+
+
+<%# 2. Form tìm kiếm %>
+<%= render 'search_form' %>
+
+<%# 3. Danh sách sản phẩm %>
+<div class="custom-pagination-container">
+<%= raw(my_paginate(@horn_products)) %>
+</div>
+  <div class="last-row mt-3">
+    <%= link_to "Insert", new_horn_product_path, class: "btn btn-primary" %>
+  </div>
+<div data-controller="checkbox-select-all">
+<%= form_tag horn_inventory_prints_path do %>
+  <%= hidden_field_tag "horn_product_ids", "", data: { checkbox_select_all_target: "hiddenInput" } %>
+  <div class="d-flex">
+    <div class="col-md-1">
+      <%= submit_tag "Xuất file", :class => "commit1" %>
+    </div>
+
+    
+  </div>  
+<% end %>
+<h3>Danh sách sản phẩm</h3>
+
+<%# Kết nối với Stimulus controller %>
+
+
+  <div class="top-row mb-3">
+     
+
+    <%= link_to "All", "#", data: { action: "click->checkbox-select-all#checkAll" } %>
+    <%= link_to "Remove all", "#", data: { action: "click->checkbox-select-all#uncheckAll" } %>
+  </div>
+
+  <%# Hàng tiêu đề (thay thế cho <thead>) %>
+  <div class="product-list-header d-flex align-items-center fw-bold border-bottom pb-2">
+    <div style="width: 6%;">
+      <%= check_box_tag "parent", nil, false, data: { checkbox_select_all_target: "parent", action: "checkbox-select-all#checkAll" } %> STT
+    </div>
+    <div style="width: 15%;" class="text-center">Mã</div>
+    <div class="flex-grow-1" class="text-center">Tên</div>
+    
+    <div style="width: 30%;" class="text-center">Icon</div>
+    <div style="width: 8%;" class="text-center">SL Bán</div>
+    <div style="width: 20%;">Nhật ký</div>
+  
+  </div>
+
+  <%# Vùng chứa danh sách các sản phẩm %>
+  <div id="products">
+    <%= render partial: 'product_item', collection: @horn_products, as: :horn_product %>
+  </div>
+
+</div>
+<div class="custom-pagination-container">
+  <%= raw(my_paginate(@horn_products)) %>
+</div>
+
+  <div class="last-row mt-3">
+    <%= link_to "Insert", new_horn_product_path, class: "btn btn-primary" %>
+  </div>
+

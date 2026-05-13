@@ -1,0 +1,42 @@
+<%= render "shared/notice", object: @document %>
+<%= form_with model: document, local: true do |f| %>
+
+ 
+  <div class="mb-3">
+    <%= f.label :note, "Ghi chú", class: "form-label" %>
+    <%= f.text_area :note, rows: 3, class: "form-control" %>
+  </div>
+
+  <%# ----- DANH SÁCH DÒNG SẢN PHẨM (nested-form) ----- %>
+  <div class="col-12" data-controller="nested-form">
+    <hr>
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h5 class="mb-0">Danh sách sản phẩm xuất</h5>
+    </div>
+
+
+    <template data-nested-form-target="template">
+        <%= f.fields_for :stock_out_lines, StockOutLine.new, child_index: 'NEW_RECORD' do |line_form| %>
+          <%= render 'stock_out_line_fields', form: line_form %>
+        <% end %>
+      </template>
+    
+
+    <div data-nested-form-target="container">
+      <%= f.fields_for :stock_out_lines do |line_form| %>
+        <%= render "stock_out_line_fields", form: line_form %>
+      <% end %>
+    </div>
+<div data-nested-form-target="target"></div>
+   
+
+    <button type="button" data-action="nested-form#add" class="btn btn-outline-success mt-3">
+      + Thêm sản phẩm
+    </button>
+  </div>
+
+  <div class="mt-4 d-flex justify-content-between">
+    <%= link_to "Hủy", stock_out_documents_path, class: "btn btn-outline-secondary" %>
+    <%= f.submit "Lưu phiếu", class: "btn btn-primary" %>
+  </div>
+<% end %>

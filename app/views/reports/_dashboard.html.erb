@@ -1,0 +1,188 @@
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Báo cáo Đơn hàng</h1>
+  <div class="btn-group">
+    <%= link_to "Tháng này", report_path(range: 'this_month'), class: "btn btn-outline-primary #{@current_range == 'this_month' ? 'active' : ''}" %>
+    
+    <%= link_to "30 ngày qua", report_path(range: 'last_30_days'), class: "btn btn-outline-primary #{@current_range == 'last_30_days' ? 'active' : ''}" %>
+    <%= link_to "Năm nay", report_path(range: 'this_year'), class: "btn btn-outline-primary #{@current_range == 'this_year' ? 'active' : ''}" %>
+    <%= link_to "Năm trước", report_path(range: 'last_year'), class: "btn btn-outline-primary #{@current_range == 'last_year' ? 'active' : ''}" %>
+  </div>
+</div>
+
+<div class="d-flex flex-wrap">
+<% monthly_report_links.each do |month_date| %>
+<div class="card text-center m-1" style="width: 100px; ">
+  <%
+          month_param = month_date.strftime('%Y-%m')
+          is_active = params[:month] == month_param
+          s_month = month_date.strftime(' %-m/%Y')
+          date_range = month_date.all_month
+          report_data = OrderReport.generate(date_range: date_range,  params: params)
+        %>
+       
+        <%= link_to raw(" <h6 class=' text-center product-list-header fw-bold p-1 #{'active' if is_active}' >#{s_month}</h6>"), report_path(month: month_param)%>
+                 
+    <p >Order: <%= report_data[:total_orders] %></p>
+    <p >Product: <%= report_data[:total_products] %></p>
+    <p >DT: <%= (report_data[:total_revenue]/1000).to_i %>M</p>
+     <p>Ship: <%=(report_data[:total_shipping]/1000000).to_i %>M</p>
+     <p >Cost: <%= (report_data[:total_base_price]/1000).to_i %>M</p>
+</div>
+
+<%end%>
+
+ </div> 
+<hr>
+
+<%# Các thẻ hiển thị số liệu chính (KPI Cards) %>
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <h6 class="card-subtitle mb-2 text-muted">Tổng số đơn hàng</h6>
+        <p class="card-text fs-2 fw-bold"><%= @report_data[:total_orders] %></p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <h6 class="card-subtitle mb-2 text-muted">Tổng sản phẩm bán ra</h6>
+        <p class="card-text fs-2 fw-bold"><%= @report_data[:total_products] %></p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <h6 class="card-subtitle mb-2 text-muted">Tổng doanh thu</h6>
+        <p class="card-text fs-2 fw-bold"><%= format_vnd(@report_data[:total_revenue]) %></p>
+      </div>
+    </div>
+  </div>
+   <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <h6 class="card-subtitle mb-2 text-muted">Tổng Ship</h6>
+        <p class="card-text fs-2 fw-bold"><%= format_vnd(@report_data[:total_shipping]/1000) %></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<%# Báo cáo theo Nguồn (Source) %>
+<div class="row g-3">
+  <div class="col-md-6">
+    <h5>Đơn hàng theo Nguồn</h5>
+    <table class="table">
+      <thead>
+        <tr>
+        <th width="15%"> STT </th>
+          <th width="25%">Nguồn</th>
+          <th width="15%">Số đơn</th>
+          <th>Doanh Thu </th>
+          <th>Chi phí</th>
+        </tr>
+      </thead>
+      <tbody>
+       <% @report_data[:orders_by_source].each_with_index do |(source, data), index| %>
+        <tr>
+          <td><%= index + 1 %></td> 
+          
+
+          <td>
+<%= link_to (source.blank? ? "Chưa xác định" : source), 
+                    report_path(source: source, range: @current_range, month: params[:month]) %>
+            <%#= source.blank? ? "Chưa xác định" : source %></td>
+          <td><%= data[:count] %></td>
+          <td><%= format_vnd(data[:revenue]) %></td>
+          <td><%= format_vnd(data[:base_price]) %></td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+  <div class="col-md-6">
+    <h5>Thống kê theo mã sản phẩm đặc biệt</h5>
+    <table class="table">
+      <thead>
+        <tr>
+          <th width="15%"> STT </th>
+          <th width="15%">Mẫu mã</th>
+          <th width="15%">Số đơn</th>
+          <th>Doanh Thu </th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @report_data[:special_codes_summary].each_with_index do |(code_prefix, data), index| %>
+          <tr>
+            <td><%= index + 1 %></td> 
+            <td class= "fw-bold"><%= code_prefix %></td>
+            <td><%= data[:quantity] %></td>
+            <td><%= format_vnd(data[:revenue]) %></td>
+
+            
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+</div>
+</div>
+<hr class="my-4">
+
+<%# Báo cáo theo Mẫu mã (Group Pattern) %>
+<div class="row g-3">
+  <div class="col-md-6">
+    <h5>Sản phẩm theo Mẫu mã</h5>
+
+    <table class="table">
+      <thead>
+        <tr>
+         <th width="15%"> STT </th>
+          <th width="15%">Mẫu mã</th>
+          <th width="15%">Số lượng bán</th>
+          <th>Doanh Thu </th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @report_data[:products_by_group_pattern].each_with_index do |(id, data), index| %>
+          <tr>
+            <td><%= index + 1 %></td> <%# THÊM MỚI %>
+            <td><%= link_to GroupPattern.find(id).code, report_path(group_pattern_id: id, range: @current_range, month: params[:month]) , class: "fw-bold"%> </td>
+            <td><%= data[:quantity] %></td>
+            <td><%= format_vnd(data[:revenue]) %></td> 
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<hr class="my-4">
+
+
+<h5>Danh sách đơn hàng cho <%#= center_date.strftime('Tháng %-m, %Y') %></h5>
+<div class="custom-pagination-container">
+  <%= raw(my_paginate(data[:orders])) %>
+</div>
+  <div class="product-list-header d-flex align-items-center fw-bold border-bottom pb-2">
+    <div style="width: 5%;">
+      <%#= check_box_tag "parent", nil, false, data: { checkbox_select_all_target: "parent", action: "checkbox-select-all#checkAll" } %> STT
+    </div>
+    <div style="width: 8%;" class="text-center">Mã</div>
+    <div style="width:13%;"class="text-center">Tên</div>
+    <div style="width: 20%;" class="text-center">Sản phẩm</div>
+    <div style="width: 25%;" class="text-center">Địa chỉ</div>
+    <div style="width: 25%;" class="text-center">Ghi chú</div>
+    <div style="width: 7%;">#</div>
+  
+  </div>
+  <div id="orders">
+      <% data[:orders].each_with_index do |order, i| %>
+  
+      <%= render 'order', order: order, index: data[:orders].offset_value + i + 1 %>
+<% end %>
+
+</div>

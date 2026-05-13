@@ -1,0 +1,48 @@
+<%# Thanh tab lọc chính (Trạng thái) %>
+<ul class="nav nav-pills custom-filter-tabs mb-2">
+  <li class="nav-item">
+
+  	<%= link_to raw("ALL <i>(#{@status_counts['ALL']})</i>"), m_order_on_wins_path(:state => "CHO_DUYET"), {class: 'nav-link'} %>	 </li>
+  <li class="nav-item">
+  <%= link_to raw("Mới tạo <i>(#{@status_counts['Đơn mới']})</i>"), m_order_on_wins_path(:search_state => "MOI_TAO"), {class: "nav-link  #{search_state == 'MOI_TAO' ? 'active' : ''}"} %>
+
+ 
+
+  </li>
+  <li class="nav-item">
+   <%= link_to raw("Đang chuẩn bị <i>(#{@status_counts['Chuẩn bị']})</i>"), m_order_on_wins_path(:search_state => "DANG_CHUAN_BI"), {class: "nav-link  #{search_state == 'DANG_CHUAN_BI' ? 'active' : ''}"} %>
+    </li>
+  <li class="nav-item">
+    <%= link_to raw("Đang làm <i>(#{@status_counts['Đang làm']})</i>"), m_order_on_wins_path(:search_state => "DANG_LAM"),  {class: "nav-link  #{search_state == 'DANG_LAM' ? 'active' : ''}"} %>
+     </li>
+  <li class="nav-item">
+     <%= link_to raw("Hoàn thành <i>(#{@status_counts['Hoàn thành']})</i>"), m_order_on_wins_path(:search_state => "DA_LAM"),   {class: "nav-link  #{search_state == 'DA_LAM' ? 'active' : ''}"}  %>
+      </li>
+  <li class="nav-item">
+     <%= link_to raw("KHẨN CẤP <i>(#{@status_counts['Khẩn cấp']})</i>"), m_order_on_wins_path(:order_type => "KHANCAP"), {class: "nav-link  #{order_type == 'KHANCAP' ? 'active' : ''}"} %>
+ </li>
+ </ul>
+   
+ 
+    
+<ul class="nav nav-pills custom-filter-tabs">
+  <li class="nav-item">
+    <%= link_to raw("SHOPEE <i>(#{@status_counts['SHOPEE']})</i>"), m_order_on_wins_path(:order_type => "SHOPEE"), {class: "nav-link  #{order_type == 'SHOPEE' ? 'active' : ''}"} %>	
+  </li>
+  <li class="nav-item">
+    <%= link_to raw("Chìa khóa <i>(#{@status_counts['Chìa khóa']})</i>"), m_order_on_wins_path(:order_type => "BD046"), {class: "nav-link  #{order_type == 'BD046' ? 'active' : ''}"} %>
+  </li>
+  <li class="nav-item">
+    <%= link_to raw("Dây ĐH <i>(#{@status_counts['Dây ĐH']})</i>"), m_order_on_wins_path(:order_type => "DONGHO"), {class: "nav-link  #{order_type == 'DONGHO' ? 'active' : ''}"}%>
+  </li>
+  <li class="nav-item">
+    <%= link_to raw("Vi <i>(#{@status_counts['Ví']})</i>"), m_order_on_wins_path(:order_type => "WALLET"),{class: "nav-link  #{order_type == 'WALLET' ? 'active' : ''}"} %>
+    </li>
+  <li class="nav-item">
+    <%= link_to raw("Ép chìa <i>(#{@status_counts['Ép chìa']})</i>"), m_order_on_wins_path(:order_type => "PR_BD046"), {class: "nav-link  #{order_type == 'PR_BD046' ? 'active' : ''}"}  %>
+    </li>
+  <li class="nav-item">
+    <%= link_to raw("Vuốt chữ <i>(#{@status_counts['Vuốt chữ']})</i>"), m_order_on_wins_path(:order_type => "PR_MK010"), {class: "nav-link  #{order_type == 'PR_MK010' ? 'active' : ''}"}  %>
+  </li>
+</ul>
+

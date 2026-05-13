@@ -1,0 +1,61 @@
+
+<div>
+<%= link_to "Tạo lệnh sản xuất", export_restock_list_products_path %>
+</div>
+<div>
+<%= link_to "Kiểm kho", inventory_products_path %>
+</div>
+<h1>Danh sách hàng lô cần theo dõi</h1>
+
+<div class="list-header d-flex fw-bold border-bottom border-top">
+  <div class="col-1 d-flex border-end text-center p-2">Nhóm</div>
+  <div class="col-md-0-5 d-flex border-end text-center p-2" title="Tổng lượng bán trong tháng">Sum</div>
+  <div class="col-8 border-end">
+    <div class="d-flex  ">
+      <div class="col-md-3 p-2">Sản phẩm</div>
+      <div class="col-md-2 p-2">Số lương</div>
+    </div>
+  </div>  
+</div>
+
+<%# Lặp qua các nhóm sản phẩm đã được gom lại %>
+<% @products_by_pattern.each do |pattern, products_in_group| %>
+  <div class="list-item d-flex border-bottom border-2">
+    
+    <%# Cột 1: Mẫu mã (chỉ hiển thị 1 lần) %>
+    <div class="col-1 p-1 border-end d-flex align-items-center fw-bold text-center">
+      <%= pattern %>
+    </div>
+    
+    <%# Cột 2: Tổng bán (chỉ hiển thị 1 lần) %>
+    <div class="col-md-0-5 p-1 border-end d-flex align-items-center fw-bold text-center" title="Tổng lượng bán trong tháng">
+      <%= @sales_by_pattern[pattern] || 0 %>
+    </div>
+    
+    <%# Cột 3 & 4: Chi tiết từng sản phẩm %>
+    <div class="col-8">
+      <% products_in_group.each do |product| %>
+
+      <% if product.quantity_status == 0 
+    color = ""
+   elsif product.quantity_status == -1
+    color = "#e4c5bc;"
+  else
+      color = "#c6ecee;"
+  end %>
+
+
+        <div class="d-flex <%= 'border-top' unless product == products_in_group.first %>" style="background-color: <%=color%>">
+          <div class="col-md-3 p-2"><%= link_to product.code, edit_product_path(product), target: "_blank" %></div>
+           <div class="col-md-2 p-2">
+    <% if product.follow_quantity %>
+    Tồn: <%= product.quantity %> - <i>(Min: <%= product.min_quantity%>)</i>
+    <%end%>
+  </div>
+          <div class="col-6 py-2" title="Tổng lượng bán trong tháng"> <b><%= @sales_in_last_30_days[product.id] || 0 %></b></div>
+        </div>
+      <% end %>
+    </div>
+
+  </div>
+<% end %>

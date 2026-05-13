@@ -1,0 +1,55 @@
+<%# 1. Phần thông báo %>
+<%= render 'group_patterns/notification_bar' %>
+
+<%# 2. Form tìm kiếm %>
+<%= render 'group_patterns/search_form' %>
+
+<%# 3. Danh sách sản phẩm %>
+<div class="custom-pagination-container">
+	<%= raw(my_paginate(@group_patterns)) %>
+</div>
+<div class="last-row mt-3">
+	<%= link_to "Insert", new_group_pattern_path, class: "btn btn-primary" %>
+</div>
+
+<h3>Danh sách sản phẩm</h3>
+
+<%# Kết nối với Stimulus controller %>
+
+
+  <div class="product-list-header d-flex align-items-center fw-bold border-bottom pb-2">
+
+	<div class="pt-1" style="width: 6%;">
+		STT
+	</div>
+	<div style="width: 20%;">
+		Mã
+	</div>
+	<div style="width: 8%;">
+		Số lượng
+	</div>
+  <%# "Cột" Icon %>
+	<div class="text-center" style="width: 20%;">
+	 	Anh
+	</div>
+  
+  <%# "Cột" SL Bán %>
+	<div class="text-center" style="width: 20%;">
+		Giá
+	</div>
+  
+</div>
+
+  <%# Vùng chứa danh sách các sản phẩm %>
+<div id="products">
+	<%= render partial: 'group_pattern', collection: @group_patterns, as: :group_pattern %>
+</div>
+
+
+
+<div class="custom-pagination-container">
+	<%= raw(my_paginate(@group_patterns)) %>
+</div>
+<div class="last-row mt-3">
+	<%= link_to "Insert", new_group_pattern_path, class: "btn btn-primary" %>
+</div>

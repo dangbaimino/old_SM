@@ -1,0 +1,8 @@
+<h1>Sửa sản phẩm</h1>
+<%= form_with(model: @product) do |form| %>
+  <%= render 'products/action_bar', product: @product %>
+  <div class="form-fields">
+    <%= render partial: "form", locals: { f: form } %>
+  </div>
+  <%= render 'products/action_bar', product: @product %>
+<% end %>

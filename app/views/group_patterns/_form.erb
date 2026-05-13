@@ -1,0 +1,52 @@
+
+<div class="row mb-2 align-items-center">
+  <%= f.label :code, "Mã ", class: "col-md-1-5 col-form-label text-md-end fw-bold" %>
+  <div class="col-md-2">
+    <%= f.text_field :code, class: "form-control" %>
+  </div>
+</div>
+<div class="row mb-2 align-items-center">
+  <%= f.label :code, "Tên ", class: "col-md-1-5 col-form-label text-md-end fw-bold" %>
+  <div class="col-md-2">
+    <%= f.text_field :name, class: "form-control" %>
+  </div>
+</div>
+<div class="row mb-2 align-items-center">
+  
+
+  <div class="col-md-6 row align-items-center">
+	  	<%= f.label :code, "Gia goc ", class: "col-md-3 col-form-label text-md-end fw-bold" %>
+	  <div class="col-md-4">
+	    <%= f.text_field :base_price, class: "form-control" %>
+	  </div>
+   
+  </div>
+  <div class="row col-md-6">
+   
+      <%= f.label :code, "Gia ban ", class: "col-md-3 col-form-label text-md-end fw-bold" %>
+	  <div class="col-md-4">
+	    <%= f.text_field :sell_price, class: "form-control" %>
+	  </div>
+    
+  </div>
+
+</div>
+<div class="row mb-3">
+  <%= f.label :techniques, "Mô tả", class: "col-md-1-5 col-form-label text-md-end fw-bold" %>
+  <div class="col-md-10">
+    <%= f.text_area :techniques, rows: 8, class: "form-control tinymce" %>
+  </div>
+</div>
+	
+<div class="row mb-3">
+  <div class="col-md-1-5 col-form-label text-md-end fw-bold">
+    <%= f.label :images, "Ảnh Chi tiết" %>
+  </div>
+  <div class="col-md-5">
+     <%= f.file_field :image, class: "form-control form-control-sm" %>
+  </div>
+</div>	
+	
+
+
+

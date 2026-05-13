@@ -1,0 +1,5 @@
+<%# 1. Thêm comment mới vào cuối danh sách comment của bài post tương ứng %>
+<%= turbo_stream.append dom_id(@comment.post, "comments"), @comment %>
+
+<%# 2. Xóa nội dung trong ô input của form comment %>
+<%= turbo_stream.replace dom_id(@comment.post, "new_comment"), partial: "comments/form", locals: { post: @comment.post, comment: Comment.new } %>

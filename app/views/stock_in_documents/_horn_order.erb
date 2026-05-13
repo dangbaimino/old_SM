@@ -1,0 +1,116 @@
+<div class="order-item d-flex align-items-start py-2 border-bottom border-2">
+
+  <div class="col-md-6 row">
+   <div class="pt-1 col-md-1">
+      <%= @horn_orders.offset_value + horn_order_iteration.index + 1 %>
+  </div>
+  <div class="text-end col-md-2">
+    <div>
+      <%= link_to horn_order.id.to_s.rjust(4, "0"), edit_horn_order_path(horn_order)%>  
+    </div>
+  
+   <div style="font-size: 11px;">  
+        <%= horn_order.created_at.strftime("%d/%m/%Y")%>
+    </div>
+    
+    
+  </div>
+  <div class="text-end me-1 col-md-3">
+    <div class=" fw-bold">   
+      <%= link_to horn_order.name, edit_horn_order_path(horn_order)%>&nbsp;
+     
+    </div>
+    <div>
+      <%= horn_order.state%>
+    </div> 
+    <div class="text-start">
+      SDT: <%= horn_order.phone%>
+    </div> 
+
+        <% if horn_order.state != "MOI_TAO" %>
+         <div>   
+                  <%= link_to "Previous", previous_state_horn_order_path(horn_order),class: "state-link"%> &nbsp;
+          </div>        
+        <%end%>
+        <% if horn_order.state != "DA_XU_LY" %>
+          <div>   
+                <%= link_to "Next", next_state_horn_order_path(horn_order),class: "state-link"%> &nbsp;
+          </div>      
+        <%end%>
+  </div>
+  <div class="text-center col-md-5">
+    <% horn_order.horn_order_lines.each do |ol| %>
+      <div class="fw-bold text-end py-1">
+          <span style="color: red"><i>(<%= ol.horn_product.quantity%>)</i>&nbsp; </span><%= link_to ol.horn_product.code, horn_products_path(:code => ol.horn_product.code), :target => "_blank"%> : <%=ol.quantity%>
+
+      </div>  
+      <div>
+        <%= image_tag(ol.order_line_image, class: "order-image")%>
+      </div>
+    <%end%>
+
+  </div>
+</div>
+<div class="col-md-6">
+    <div class="d-flex">
+      <div class="text-start col-md-5">
+        <div style ="border-bottom: 1px solid #dfdddd;" class="mb-2">
+          <%= raw(horn_order.address)%>
+        </div>
+        <div >         
+              Tracking: <%= horn_order.tracking_id %>  
+        </div>  
+        <% unless horn_order.epacket_id.blank?%>
+        <div >      
+          <%= link_to "In tem", "https://cargo.epacket.vn/new-ui#/pages/print/#{horn_order.epacket_id}/" + "%7B\%7D" , :target => "_blank" %>
+        </div>            
+            <%end%>
+            <% unless horn_order.shipping_fee.blank? %>
+            <div style="float: left;width: 250px; text-align: right;padding-top: 5px; font-weight: bold;">        
+              Phí ship: <span style="color: red;"><%= horn_order.shipping_fee %> đ </span>
+            </div>            
+            <%end%>
+          
+            <% unless horn_order.packing_id.blank? %>
+              <% packing = Packing.where(:id => horn_order.packing_id).first%>
+              <% unless packing.blank? %>
+              <div style="float: left;width: 450px; text-align: right;padding-top: 5px;"> 
+                <%= packing.packing_id%> - <%= packing.created_at.strftime("%d/%m")%> - <%= packing.state%>
+              </div>
+              <%end%>
+            <%end%>
+      </div>
+      <div class="text-start  col-md-5">
+        <div class="order-comment">
+          <%= raw(horn_order.comment)%>
+        </div>
+          <% unless horn_order.order_link.blank? %>   
+        <div class="action-links">      
+                    <%= link_to "Link gốc", horn_order.order_link, :target => "_blank"%> &nbsp;
+        </div>
+        <%end%>
+       <% if horn_order.epack_order.blank?%>
+       <div class="action-links">
+                <%= link_to "Epack", create_epack_horn_order_path(:id => horn_order.id, :page => params[:page], :state => @search.state) %>
+       </div>         
+        <%end%>
+      </div>
+      <div style="width: 10%;">
+          
+       
+      </div>
+    </div>
+   <hr>
+   <div >
+    
+        <div > 
+              LH : <%= horn_order.name%> - <%= horn_order.address_1%>, <%= horn_order.address_city%>, <%=horn_order.address_state%>, <%= horn_order.address_zipcode%>, <%= horn_order.destination_country%>
+          </div>
+          <div > 
+                        - Khai báo HQ : <%= horn_order.title%>, SL: <%= horn_order.quantity%>, HS code: <%= horn_order.hs_code%>
+          </div>
+     
+    </div>
+   
+  </div>
+</div>

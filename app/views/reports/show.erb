@@ -1,0 +1,14 @@
+<style>
+h6.active
+{
+  background-color: #0d6efd;
+}
+</style>
+<% if @source_report_data %>
+  <%= render 'source_report', data: @source_report_data, source: @source, center_date: @center_date %>
+
+ <% elsif @group_pattern_report_data %>
+  <%= render 'group_pattern_report', data: @group_pattern_report_data, group_pattern_id: @group_pattern_id, center_date: @center_date %>
+<% else %>
+  <%= render 'dashboard', data: @report_data, current_range: @current_range %>
+<% end %>

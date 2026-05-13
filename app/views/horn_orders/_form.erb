@@ -1,0 +1,187 @@
+<%# Vùng hiển thị lỗi (nếu có) %>
+<% if f.object.errors.any? %>
+  <div class="alert alert-danger">
+    <h5 class="alert-heading">Đã xảy ra lỗi:</h5>
+    <ul>
+      <% f.object.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<div class="border p-3 rounded">
+  <%# Hàng 1: Tên, State, Trạng thái Xử lý %>
+  <div class="row g-3 align-items-center mb-2">
+    <div class="col-lg-4 d-flex align-items-center">
+      <%= f.label :customer_name, "Tên", class: "col-4 text-end col-form-label fw-bold pe-1 product-list-header me-1" %>
+      <div class="col-6">
+        <%= f.text_field :name, class: "form-control form-control-sm" %>
+      </div>
+    </div>
+    <div class="col-lg-4 d-flex align-items-center">
+      <%= f.label :state, "State", class: "col-4 text-end col-form-label fw-bold pe-1 product-list-header me-1"  %>
+      <div class="col-6">
+        <%= f.select :state, HornOrder::STATUSES, {}, { class: 'form-select form-select-sm' } %>
+      </div>
+    </div>
+    
+  </div>
+
+  
+  <%# Hàng 3 & 4: Link Chat, Facebook %>
+  <div class="row g-3 align-items-center mb-2">
+    <%= f.label :order_link, "Link gốc:", class: "col-lg-1 text-end col-form-label fw-bold pe-1 product-list-header me-1" %>
+    <div class="col-lg-8">
+      <%= f.text_field :order_link, class: "form-control form-control-sm" %>
+    </div>
+  </div>
+  
+ <hr>
+  <%# Hàng 5: Địa chỉ (dùng TinyMCE) %>
+  <div class="row g-3 mb-2">
+    <%= f.label :address, "Địa chỉ", class: "col-lg-1 text-end col-form-label fw-bold  pe-1 product-list-header me-1" %>
+    <div class="col-lg-10">
+      <%#= f.text_area :address, rows: 6, class: "form-control" %>
+      <%# 1. Một trường ẩn để lưu nội dung HTML %>
+      <% trix_input_id = "horn_order_address_trix_#{f.object.object_id}" %>
+      <%= f.hidden_field :address, id: trix_input_id %>
+	  <%#= f.hidden_field :address, id: "address_trix_input_#{@order.id || 'new'}" %>
+	  
+	  <%# 2. Thẻ trix-editor sẽ tạo ra trình soạn thảo %>
+	 
+	  	<trix-editor input="<%= trix_input_id %>" class="trix-content"></trix-editor>
+	  
+    </div>
+  </div>
+
+  <%# Hàng 6 & 7: Thông tin địa chỉ chi tiết %>
+   <hr>
+  <div class="row ">
+    <div class="col-md-3">
+      <div class="mb-3">
+        <%= f.label :street, "Street", class: "col-4 text-end col-form-label fw-bold pe-1 me-1" %>
+        <%= f.text_field :address_1, class: "form-control form-control-sm" %>
+      </div> 
+    </div>
+    <div class="col-md-2">
+      <div class="mb-3">
+        <%= f.label :street, "City", class: "col-4 text-end col-form-label fw-bold pe-1 me-1" %>
+        <%= f.text_field :address_city, class: "form-control form-control-sm" %>
+      </div> 
+    </div>
+     <div class="col-md-2">
+      <div class="mb-3">
+        <%= f.label :street, "State", class: "col-4 text-end col-form-label fw-bold pe-1 me-1" %>
+        <%= f.text_field :address_state, class: "form-control form-control-sm" %>
+      </div> 
+    </div>
+    <div class="col-md-2">
+      <div class="mb-3">
+        <%= f.label :zipcode, "Zippcode", class: "col-4 text-end col-form-label fw-bold pe-1 me-1" %>
+        <%= f.text_field :address_zipcode, class: "form-control form-control-sm" %>
+      </div>
+    </div>
+    <div class="col-md-2">
+      <div class="mb-3">
+        <%= f.label :country, "Country", class: "col-4 text-end col-form-label fw-bold pe-1 me-1" %>
+        <%= f.text_field :destination_country, class: "form-control form-control-sm" %>
+      </div>
+    </div>  
+      
+    
+
+  </div>
+ <hr>   
+  <div class="row ">
+    <div class="col-md-3">
+      <div class="mb-3">
+        <%= f.label :ioos, "IOOS", class: "col-4 text-end col-form-label fw-bold pe-1 me-1" %>
+        <%= f.text_field :ioos_number, class: "form-control form-control-sm" %>
+      </div>
+      <div class="col-md-12 form-text"> IM3720000224 , 370 6004 28</div>
+    </div>  
+    <div class="col-md-2">
+      <div class="mb-3">
+        <%= f.label :currency_type, "Loại tiền", class: "col-4 text-end col-form-label fw-bold pe-1 me-1" %>
+        <%= f.text_field :currency_type, class: "col-1 form-control form-control-sm" %>
+      </div>
+      <div class="col-md-12 form-text"> EUR, GBP.</div>
+    </div> 
+    <div class="col-md-6">
+      <div class="mb-3">
+        <%= f.label :hs_value, "Giá trị hải quan", class: "col-6 text-end col-form-label fw-bold pe-1 me-1" %>
+        <%= f.text_field :hs_value, class: "col-1 form-control form-control-sm" %>
+      </div>
+    </div> 
+</div>
+
+ <hr>
+  <div class="row g-3 mb-3">
+  
+      <%= f.label :custom_code, "Khai báo HQ", class: "col-1 text-end col-form-label fw-bold pe-1 me-1" %> 
+   
+    <div class="col-lg-10 row d-flex ">
+      <div class="col-md-6">
+        <div class="mb-3">
+          <%= f.label :title, "Tiêu đề", class: "col-3 text-end col-form-label fw-bold pe-1 me-1" %>
+          <%= f.text_field :title, class: "form-control form-control-sm" %>
+        </div>
+        <div class="col-md-12 form-text"> Scarf Ring , Hair Fork , Necklace, spoons</div>
+      </div>
+      <div class="col-md-3">
+        <div class="mb-3">
+          <%= f.label :quantity, "SL", class: "col-6 text-end col-form-label fw-bold pe-1  me-1" %>
+          <%= f.text_field :quantity, class: "form-control form-control-sm" %>
+        </div>
+      
+      </div>
+      <div class="col-md-3">
+        <div class="mb-3">
+          <%= f.label :hs_code, "Mã hàng", class: "col-4 text-end col-form-label fw-bold pe-1 me-1" %>
+          <%= f.text_field :hs_code, class: "form-control form-control-sm" %>
+        </div>
+      </div>
+    </div> 
+  </div>
+
+  <%# Hàng 9 & 10: Ghi chú và các trường cuối %>
+	<div class="row mb-3">
+		<%= f.label :comment, "Ghi chú", class: "col-1 text-end col-form-label fw-bold pe-1 product-list-header me-1" %>
+		<div class="col-8"> <%= f.text_area :comment, rows: 3, class: "form-control form-control-sm" %></div>
+	 
+	 
+	</div>
+ <div class="row mb-3">
+    
+   <div class="col-lg-4 d-flex align-items-center">
+      		<%= f.label :phone_number, "SDT", class: "col-3 text-end col-form-label fw-bold pe-1 me-1" %>
+      		<div class="col-8"><%= f.text_field :phone, class: "form-control form-control-sm" %></div>
+  		</div>
+     <div class="col-lg-4 d-flex align-items-center">
+      		<%= f.label :tracking_id, "Tracking Id", class: "col-3 text-end col-form-label fw-bold pe-1 me-1" %>
+      		<div class="col-8"><%= f.text_field :tracking_id, class: "form-control form-control-sm" %></div>
+  		</div>
+    
+  </div>
+<hr>
+<h4>Sản phẩm</h4>
+
+	<div data-controller="nested-form">
+	  <template data-nested-form-target="template">
+	    <%= f.fields_for :horn_order_lines, HornOrderLine.new, child_index: 'NEW_RECORD' do |line_form| %>
+	      <%= render 'horn_order_line_fields', form: line_form %>
+	    <% end %>
+	  </template>
+
+	  <div data-nested-form-target="target">
+	    <%= f.fields_for :horn_order_lines do |line_form| %>
+	      <%= render 'horn_order_line_fields', form: line_form %>
+	    <% end %>
+	  </div>
+
+	  <button type="button" data-action="nested-form#add" class="btn btn-outline-success mt-3">
+	    + Thêm sản phẩm
+	  </button>
+	</div>
+</div>

@@ -1,0 +1,80 @@
+<%# app/views/products/_search_form.html.erb %>
+
+<div class="search-container card card-body mb-4">
+  <h5 class="card-title">Search Product</h5>
+ <%= form_with( url: horn_products_path, method: :get) do |form| %>
+    
+    <div class="row g-3 align-items-end">
+      <%# Cột cho trường Mã %>
+      <div class="col-md-3">
+        <%= form.label :code, "Mã", class: "form-label" %>
+        <%= form.text_field :code, value: params.dig(:code), class: "form-control" %>
+      </div>
+
+      <%# Cột cho trường Tên %>
+      <div class="col-md-3">
+        <%= form.label :name, "Mã gốc", class: "form-label" %>
+        <%= form.text_field :base_code, value: params.dig(:base_code), class: "form-control" %>
+      </div>
+      
+      
+      <%# Cột cho nút Search %>
+      <div class="col-md-auto">
+        <%= form.submit "Search", class: "btn btn-primary" %>
+      </div>
+    </div>
+
+  <% end %>
+</div>
+
+
+<div class="card-footer">
+    <ul class="nav nav-tabs">
+     
+      <li class="nav-item">
+        <%= link_to "HA (#{@product_code_counts['HA'] || 0})", horn_products_path(code: 'HA'), class: "nav-link #{@search.code == 'HA' ? 'active' : ''}" %>
+      </li>
+     <li class="nav-item">
+         <%= link_to "SR (#{@product_code_counts['SR'] || 0})", horn_products_path(code: 'SR'), class: "nav-link #{@search.code == 'SR' ? 'active' : ''}" %>
+      </li>
+         <li class="nav-item">
+        <%= link_to "VT (#{@product_code_counts['VT'] || 0})", horn_products_path(code: 'VT'), class: "nav-link #{@search.code == 'VT' ? 'active' : ''}" %>
+      </li>
+       <li class="nav-item">
+        <%= link_to "VC (#{@product_code_counts['VC'] || 0})", horn_products_path(code: 'VC'), class: "nav-link #{@search.code == 'VC' ? 'active' : ''}" %>
+      </li>
+     <li class="nav-item">
+         <%= link_to "KT (#{@product_code_counts['KT'] || 0})", horn_products_path(code: 'KT'), class: "nav-link #{@search.code == 'KT' ? 'active' : ''}" %>
+      </li>
+        <li class="nav-item">
+         <%= link_to "SET (#{@product_code_counts['SET'] || 0})", horn_products_path(code: 'SET'), class: "nav-link #{@search.code == 'SET' ? 'active' : ''}" %>
+      </li>
+      <li class="nav-item">
+        <%= link_to "SH (#{@product_code_counts['SH'] || 0})", horn_products_path(code: 'SH'), class: "nav-link #{@search.code == 'SH' ? 'active' : ''}" %>
+      </li>
+     <li class="nav-item">
+         <%= link_to "CA (#{@product_code_counts['CA'] || 0})", horn_products_path(code: 'CA'), class: "nav-link #{@search.code == 'CA' ? 'active' : ''}" %>
+      </li>
+         <li class="nav-item">
+        <%= link_to "5XHA (#{@product_code_counts['5XHA'] || 0})", horn_products_path(code: '5XHA'), class: "nav-link #{@search.code == '5XHA' ? 'active' : ''}" %>
+      </li>
+       <li class="nav-item">
+        <%= link_to "10XHA (#{@product_code_counts['10XHA'] || 0})", horn_products_path(code: '10XHA'), class: "nav-link #{@search.code == '10XHA' ? 'active' : ''}" %>
+      </li>
+     <li class="nav-item">
+         <%= link_to "6XHA (#{@product_code_counts['6XHA'] || 0})", horn_products_path(code: '6XHA'), class: "nav-link #{@search.code == '6XHA' ? 'active' : ''}" %>
+      </li>
+         <li class="nav-item">
+        <%= link_to "100XSH (#{@product_code_counts['100XSH'] || 0})", horn_products_path(code: '100XSH'), class: "nav-link #{@search.code == '100XSH' ? 'active' : ''}" %>
+      </li>
+      
+         <li class="nav-item">
+        <%= link_to "OT (#{@product_code_counts['OT'] || 0})", horn_products_path(code: 'OT'), class: "nav-link #{@search.code == 'OT' ? 'active' : ''}" %>
+      </li>
+    <li class="nav-item">
+        <%= link_to "CO (#{@product_code_counts['CO'] || 0})", horn_products_path(code: 'CO'), class: "nav-link #{@search.code == 'CO' ? 'active' : ''}" %>
+      </li>
+  
+
+    </ul>
+  </div>

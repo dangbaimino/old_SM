@@ -1,0 +1,33 @@
+<div class="d-flex me-1"  style="border-bottom: 1px solid #dfdddd;"  >
+    <div class="col-md-1 fw-bold "> STT</div>   
+    <div class="col-md-2 fw-bold "> Ngay</div>
+    <div class="col-md-2 fw-bold "> So luong</div>
+    <div class="col-md-3 fw-bold "> #</div>
+	
+</div>
+  
+<%@packings.each_with_index do |p, i|%>
+
+<div class="d-flex me-1" style="border-bottom: 1px solid #dfdddd;"  >
+	<div class="col-md-1">
+		<%= p.id %>
+	</div>
+	<div class="col-md-2">
+		<%= p.created_at.strftime("%d/%m/%Y")%>
+	</div>
+	<div class="col-md-2" title=" Đơn hàng / đơn sừng">
+		<%=link_to Order.where(:packing_id => p.id).count , orders_path(search: {:packing_id => p.id}), :target => "_blank"%> &nbsp;/&nbsp; 
+		<%=link_to HornOrder.where(:packing_id => p.id).count , horn_orders_path(search: {:packing_id => p.id}), :target => "_blank"%> 
+	</div>
+	
+		<div class="col-md-1">
+		<%= link_to "Redo", re_pack_packing_path(p)%>
+	</div>
+	
+		<div class="col-md-2">
+		<%= link_to "Hoan thanh", finish_state_packing_path(p)%>
+	</div>
+
+</div>
+<%end%>
+

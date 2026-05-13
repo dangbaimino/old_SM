@@ -1,0 +1,72 @@
+<ul>
+		<% comments = Comment.where(:post_id => post.id).all %>
+		<li>
+			<span class="label">Comments</span> <span class="comment-count"> <%= comments.count %> comments </span>
+			<% unless comments.blank?%>
+				<%= link_to (post.to_user_id == current_user.id ? 'Hide' : 'Show'),"#",{:onclick => "toogle_element('comments_#{post.id}');return false;", :id => "hide_show_comments_#{post.id}", :class=> "toggle-link"}%>
+			<%end%>
+		</li>
+		<% unless comments.blank? %>
+			<li id="comments_<%=post.id%>" class="<%= post.to_user_id == current_user.id ? 'show-comment' : 'hide-comment' %>">
+			<% comments.each do |comment|%>
+				<div class="comment-detail">
+					<div class="login">
+						<%= comment.poster.login%>: 
+					 </div>
+					<div class="comment-line">	
+							<div class="comment-line">	
+								<%= comment.name %> 
+							</div>
+							<div class="comment-line">	
+								<% comment.bssets.each do |bsset| %>
+									
+									<%= image_tag bsset.attachment.url(:thumb) %>
+								<%end%>
+							</div>
+					</div>
+					<div class="time"> 
+						<%= comment.created_at.strftime("%Hh:%M %d/%m") %> 
+						
+					</div>
+				</div>
+			<%end%>
+			</li>
+			<%end%>
+			<li>
+				<% comment =  Comment.new(:post_id => post.id) %>
+			
+				<%= form_for comment, :as => :comment, :url => add_comment_publics_path do |f| %>
+					<%= f.hidden_field :post_id %>
+					<%= f.text_field :name,  :placeholder => 'Write a comment...'%>
+					<%= hidden_field_tag :parameters 	, request.query_string %>
+					<div style="width: 400px; float: left;">
+				<%= f.fields_for :bssets do |builder| %>
+						<%= render 'bsset_fields', :f => builder %>
+				<% end %>
+
+				<%= link_to_add_fields "Thêm ảnh", f, "bssets" %>
+			</div>
+	
+
+
+				
+					 <%= submit_tag "Add comment" %>
+				
+				<% end %>
+			</li>
+		</ul>
+<script>
+function toogle_element(element_id)
+{
+	var element = $("#comments_"+element_id);
+	var link_element = $("#hide_show_"+element_id);
+	if (element.is(':visible')) {
+		element.hide();
+		link_element.html("Show");
+		
+	} else {
+		element.show();
+		link_element.html("Hide");
+	}
+}
+</script>
